@@ -6,98 +6,85 @@
 <title>SVG Icon Forge</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0e0e08;
-  --bg1: #141410;
-  --bg2: #1a1a14;
-  --bg3: #1e1e16;
-  --border: #2a2a1e;
-  --border2: #3a3a2e;
-  --text: #d4d4b0;
-  --text2: #8a8a7a;
-  --text3: #6a6a5a;
-  --text4: #5a5a4a;
-  --accent: #bada55;
-  --accent-bg: #2a3a1a;
-  --blue: #3a6a9a;
-  --purple: #5a3a8a;
-  --red: #ff6666;
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Space Mono','JetBrains Mono',monospace; background:var(--bg); color:var(--text); overflow:hidden; height:100vh; }
-input[type=number],input[type=text]{background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:3px 6px;font-size:11px;font-family:inherit;outline:none;}
-input[type=number]:focus,input[type=text]:focus{border-color:var(--accent);}
-input[type=range]{accent-color:var(--accent);height:12px;cursor:pointer;}
-input[type=checkbox]{accent-color:var(--accent);cursor:pointer;}
-button{font-family:inherit;cursor:pointer;transition:all .15s;}
-button:hover{filter:brightness(1.15);}
-::-webkit-scrollbar{width:6px;height:6px;}
-::-webkit-scrollbar-track{background:var(--bg1);}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+:root{--bg:#0e0e08;--bg1:#141410;--bg2:#1a1a14;--bg3:#1e1e16;--border:#2a2a1e;--border2:#3a3a2e;--text:#d4d4b0;--text2:#8a8a7a;--text3:#6a6a5a;--text4:#5a5a4a;--accent:#bada55;--accent-bg:#2a3a1a;--blue:#3a6a9a;--purple:#5a3a8a;--red:#ff6666}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Mono','JetBrains Mono',monospace;background:var(--bg);color:var(--text);overflow:hidden;height:100vh}
+input[type=number],input[type=text]{background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:3px 5px;font-size:11px;font-family:inherit;outline:none;width:100%}
+input[type=number]:focus,input[type=text]:focus{border-color:var(--accent)}
+input[type=range]{accent-color:var(--accent);height:12px;cursor:pointer;width:100%}
+input[type=checkbox]{accent-color:var(--accent);cursor:pointer}
+select{background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:3px 5px;font-size:11px;font-family:inherit;outline:none}
+button{font-family:inherit;cursor:pointer;transition:all .15s}
+button:hover{filter:brightness(1.15)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
 
-#app{display:flex;flex-direction:column;height:100vh;}
+#app{display:flex;flex-direction:column;height:100vh}
+#header{background:var(--bg1);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+#header .logo{display:flex;align-items:center;gap:8px}
+#header .logo span:first-child{font-size:20px;filter:hue-rotate(20deg)}
+#header .logo span:last-child{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.05em}
+.hdr-btns{display:flex;gap:4px;align-items:center}
+.hdr-btn{background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:#aaa;width:30px;height:30px;font-size:14px;display:flex;align-items:center;justify-content:center}
+.hdr-btn:disabled{opacity:.3;cursor:default}
 
-/* Header */
-#header{background:var(--bg1);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-#header .logo{display:flex;align-items:center;gap:8px;}
-#header .logo span:first-child{font-size:20px;filter:hue-rotate(20deg);}
-#header .logo span:last-child{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.05em;}
-.hdr-btns{display:flex;gap:4px;}
-.hdr-btn{background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:#aaa;width:30px;height:30px;font-size:14px;display:flex;align-items:center;justify-content:center;}
-.hdr-btn:disabled{opacity:.3;cursor:default;}
+#main{display:flex;flex:1;overflow:hidden}
+#toolbar{width:52px;background:var(--bg1);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:1px;overflow-y:auto;flex-shrink:0}
+.tbtn{width:40px;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;border-radius:7px;color:var(--text3);font-size:15px;position:relative}
+.tbtn.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.tbtn:hover:not(.on){background:var(--bg2);color:var(--text2)}
+.tsep{width:28px;height:1px;background:var(--border);margin:3px 0}
+.tbtn .tip{display:none;position:absolute;left:48px;top:50%;transform:translateY(-50%);background:#222;color:#ccc;padding:3px 8px;border-radius:4px;font-size:10px;white-space:nowrap;z-index:100;pointer-events:none}
+.tbtn:hover .tip{display:block}
 
-/* Main layout */
-#main{display:flex;flex:1;overflow:hidden;}
+#canvas-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a06;overflow:auto;padding:16px;min-width:200px}
+#canvas-wrap{background:repeating-conic-gradient(#1a1a14 0% 25%,#151510 0% 50%) 50%/16px 16px;border-radius:4px;line-height:0;box-shadow:0 0 40px rgba(186,218,85,.05),inset 0 0 0 1px var(--border)}
+#main-svg{display:block}
+#canvas-info{margin-top:6px;font-size:10px;color:var(--text4);text-align:center}
 
-/* Left toolbar */
-#toolbar{width:52px;background:var(--bg1);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:1px;overflow-y:auto;flex-shrink:0;}
-.tool-btn{width:40px;height:38px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;border-radius:7px;color:var(--text3);font-size:16px;position:relative;}
-.tool-btn.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
-.tool-btn:hover:not(.active){background:var(--bg2);color:var(--text2);}
-.tool-sep{width:28px;height:1px;background:var(--border);margin:3px 0;}
-.tool-btn .tt{display:none;position:absolute;left:48px;top:50%;transform:translateY(-50%);background:#222;color:#ccc;padding:3px 8px;border-radius:4px;font-size:10px;white-space:nowrap;z-index:100;pointer-events:none;}
-.tool-btn:hover .tt{display:block;}
+#sidebar{width:260px;background:var(--bg1);border-left:1px solid var(--border);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.stitle{font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid var(--bg3)}
+.row{display:flex;gap:4px;align-items:center}
+.rwrap{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:10px;color:var(--text2);white-space:nowrap}
+.sml{width:54px;flex-shrink:0}
+.chip{background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text3);padding:3px 7px;font-size:10px;font-family:inherit}
+.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.btn{border:none;border-radius:6px;padding:7px 12px;font-size:11px;font-weight:600;font-family:inherit}
+.btn-a{background:var(--accent);color:#000}
+.btn-b{background:var(--blue);color:#dde8f0}
+.btn-p{background:var(--purple);color:#ddd}
+.btn-d{background:#444438;color:#aaa}
+.btn-r{background:transparent;border:1px solid #633;color:var(--red);padding:3px 7px;font-size:10px;border-radius:4px}
+.sw{width:16px;height:16px;border-radius:3px;cursor:pointer;border:1px solid var(--border2);flex-shrink:0}
+.sw.none{background:repeating-conic-gradient(#555 0% 25%,#333 0% 50%) 50%/6px 6px}
 
-/* Canvas area */
-#canvas-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a06;overflow:auto;padding:16px;}
-#canvas-wrap{background:repeating-conic-gradient(#1a1a14 0% 25%,#151510 0% 50%) 50%/16px 16px;border-radius:4px;line-height:0;box-shadow:0 0 40px rgba(186,218,85,.05),inset 0 0 0 1px var(--border);}
-#main-svg{display:block;}
-#canvas-info{margin-top:6px;font-size:10px;color:var(--text4);}
+.prow{display:flex;gap:4px;align-items:center;margin-bottom:4px}
+.prow .lbl{min-width:28px;text-align:right}
+.prow input[type=number]{width:58px;flex:none}
+.prow input[type=text]{flex:1}
 
-/* Right sidebar */
-#sidebar{width:240px;background:var(--bg1);border-left:1px solid var(--border);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
-.section-title{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;padding-bottom:3px;border-bottom:1px solid var(--bg3);}
-.row{display:flex;gap:5px;align-items:center;}
-.row-wrap{display:flex;gap:4px;flex-wrap:wrap;}
-.lbl{font-size:10px;color:var(--text2);}
-.sm-input{width:52px;}
-.chip{background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text3);padding:3px 7px;font-size:10px;font-family:inherit;}
-.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
-.btn{border:none;border-radius:6px;padding:7px 12px;font-size:11px;font-weight:600;font-family:inherit;}
-.btn-accent{background:var(--accent);color:#000;}
-.btn-blue{background:var(--blue);color:#dde8f0;}
-.btn-purple{background:var(--purple);color:#ddd;}
-.btn-dark{background:#444438;color:#aaa;}
-.btn-red{background:transparent;border:1px solid #633;color:var(--red);padding:3px 7px;font-size:10px;}
-.swatch{width:16px;height:16px;border-radius:3px;cursor:pointer;border:1px solid var(--border2);flex-shrink:0;}
-.swatch.none-sw{background:repeating-conic-gradient(#555 0% 25%,#333 0% 50%) 50%/6px 6px;}
-.color-row{display:flex;gap:3px;align-items:center;margin-bottom:5px;}
-.rgb-row{display:flex;gap:2px;}
-.rgb-row>div{flex:1;}
-.rgb-row .lbl{font-size:9px;text-align:center;}
+.elitem{display:flex;align-items:center;gap:4px;padding:3px 5px;border-radius:4px;cursor:pointer;font-size:10px;color:var(--text2);border:1px solid transparent}
+.elitem:hover{background:var(--bg2)}
+.elitem.sel{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.elitem .etype{width:18px;text-align:center;font-size:12px;flex-shrink:0}
+.elitem .ename{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* Code view */
-#code-view{margin-top:6px;background:#0a0a06;border:1px solid var(--border);border-radius:6px;padding:6px;font-size:9px;color:#8a9a6a;overflow:auto;max-height:180px;white-space:pre-wrap;word-break:break-all;display:none;}
+#code-box{margin-top:4px;background:#0a0a06;border:1px solid var(--border);border-radius:6px;padding:5px;font-size:9px;color:#8a9a6a;overflow:auto;max-height:160px;white-space:pre-wrap;word-break:break-all}
 
-/* Icon library */
-.icon-entry{display:flex;align-items:center;gap:5px;background:var(--bg2);border-radius:5px;padding:3px 6px;border:1px solid var(--border);}
-.icon-entry .preview{width:22px;height:22px;background:#fff;border-radius:3px;overflow:hidden;flex-shrink:0;}
-.icon-entry .name{flex:1;font-size:10px;color:#b0b098;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mcol{display:flex;gap:3px;align-items:center}
+.mcol input[type=color]{width:22px;height:22px;border:none;padding:0;cursor:pointer;background:none;flex-shrink:0}
+.mcol input[type=text]{flex:1}
+.mcol .sw{flex-shrink:0}
 
-/* Modal overlay */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;display:flex;align-items:center;justify-content:center;}
-.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:20px;max-width:900px;max-height:90vh;overflow:auto;width:90%;}
-.modal h3{color:var(--text);margin:0 0 14px 0;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;display:flex;align-items:center;justify-content:center}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:20px;max-width:900px;max-height:90vh;overflow:auto;width:92%}
+.modal h3{color:var(--text);margin:0 0 14px 0;font-size:15px}
+
+.ientry{display:flex;align-items:center;gap:4px;background:var(--bg2);border-radius:5px;padding:3px 5px;border:1px solid var(--border)}
+.ientry .iprev{width:20px;height:20px;background:#fff;border-radius:3px;overflow:hidden;flex-shrink:0;line-height:0}
+.ientry .iname{flex:1;font-size:10px;color:#b0b098;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -105,970 +92,479 @@ button:hover{filter:brightness(1.15);}
   <div id="header">
     <div class="logo"><span>◆</span><span>SVG ICON FORGE</span></div>
     <div class="hdr-btns">
-      <button class="hdr-btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↩</button>
-      <button class="hdr-btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled>↪</button>
-      <span style="width:1px;background:var(--border);margin:0 3px"></span>
+      <button class="hdr-btn" id="btn-undo" title="Undo Ctrl+Z" disabled>↩</button>
+      <button class="hdr-btn" id="btn-redo" title="Redo Ctrl+Y" disabled>↪</button>
+      <span style="width:1px;background:var(--border);margin:0 3px;height:20px"></span>
       <button class="hdr-btn" id="btn-clear" title="Clear canvas">🗑</button>
     </div>
   </div>
   <div id="main">
     <div id="toolbar"></div>
     <div id="canvas-area">
-      <div id="canvas-wrap">
-        <svg id="main-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-      </div>
+      <div id="canvas-wrap"><svg id="main-svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
       <div id="canvas-info"></div>
     </div>
     <div id="sidebar"></div>
   </div>
 </div>
-
 <script>
-// ── Globals ──
-const TOOLS = [
-  {id:'select',icon:'⬚',label:'Select (V)',sep:false},
-  {id:'rect',icon:'▬',label:'Rectangle (R)',sep:false},
-  {id:'roundrect',icon:'▢',label:'Rounded Rect',sep:false},
-  {id:'circle',icon:'●',label:'Circle (C)',sep:false},
-  {id:'ellipse',icon:'⬮',label:'Ellipse',sep:false},
-  {id:'line',icon:'╱',label:'Line (L)',sep:false},
-  {id:'arrow',icon:'→',label:'Arrow',sep:false},
-  {id:'polyline',icon:'⟋',label:'Polyline',sep:true},
-  {id:'polygon',icon:'⬡',label:'Polygon',sep:false},
-  {id:'triangle',icon:'▲',label:'Triangle',sep:false},
-  {id:'diamond',icon:'◇',label:'Diamond',sep:false},
-  {id:'hexagon',icon:'⎔',label:'Hexagon',sep:false},
-  {id:'cross',icon:'✚',label:'Cross/Plus',sep:false},
-  {id:'star',icon:'★',label:'Star',sep:true},
-  {id:'arc',icon:'◠',label:'Arc',sep:false},
-  {id:'bezier',icon:'∿',label:'Bézier Curve',sep:true},
-  {id:'pencil',icon:'✎',label:'Pencil (P)',sep:false},
-  {id:'text',icon:'A',label:'Text (T)',sep:true},
-  {id:'fill',icon:'🪣',label:'Fill (F)',sep:false},
-  {id:'eyedropper',icon:'💧',label:'Eyedropper (I)',sep:false},
-  {id:'eraser',icon:'⌫',label:'Eraser (E)',sep:false},
+const TOOLS=[
+  {id:'select',icon:'⬚',label:'Select (V)'},
+  {id:'sep'},
+  {id:'rect',icon:'▬',label:'Rectangle (R)'},
+  {id:'roundrect',icon:'▢',label:'Rounded Rect'},
+  {id:'circle',icon:'●',label:'Circle (C)'},
+  {id:'ellipse',icon:'⬮',label:'Ellipse'},
+  {id:'sep'},
+  {id:'line',icon:'╱',label:'Line (L)'},
+  {id:'arrow',icon:'→',label:'Arrow'},
+  {id:'polyline',icon:'⟋',label:'Polyline'},
+  {id:'polygon',icon:'⬡',label:'Polygon'},
+  {id:'sep'},
+  {id:'triangle',icon:'▲',label:'Triangle'},
+  {id:'diamond',icon:'◇',label:'Diamond'},
+  {id:'hexagon',icon:'⎔',label:'Hexagon'},
+  {id:'cross',icon:'✚',label:'Cross / Plus'},
+  {id:'star',icon:'★',label:'Star'},
+  {id:'sep'},
+  {id:'arc',icon:'◠',label:'Arc'},
+  {id:'bezier',icon:'∿',label:'Bézier Curve'},
+  {id:'pencil',icon:'✎',label:'Pencil (P)'},
+  {id:'sep'},
+  {id:'text',icon:'A',label:'Text (T)'},
+  {id:'sep'},
+  {id:'fill',icon:'🪣',label:'Fill (F)'},
+  {id:'eyedropper',icon:'💧',label:'Eyedropper (I)'},
+  {id:'eraser',icon:'⌫',label:'Eraser (E)'},
 ];
+const TOOL_ICONS={'rect':'▬','roundrect':'▢','circle':'●','ellipse':'⬮','line':'╱','arrow':'→','polyline':'⟋','polygon':'⬡','triangle':'▲','diamond':'◇','hexagon':'⎔','cross':'✚','star':'★','arc':'◠','bezier':'∿','pencil':'✎','text':'A','path':'⟋'};
+const PRESETS=['#000000','#ffffff','#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff','#ff6600','#6600ff','#00cc44','#cc0044','#334455','#888888','#cccccc','#ff4444','#44aaff','#44ff88','none'];
+const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);
+let svgEl;
 
-const PRESETS = [
-  '#000000','#ffffff','#ff0000','#00ff00','#0000ff','#ffff00',
-  '#ff00ff','#00ffff','#ff6600','#6600ff','#00cc44','#cc0044',
-  '#334455','#888888','#cccccc','#ff4444','#44aaff','#44ff88','none'
-];
+let S={cw:64,ch:64,cbg:'none',tool:'rect',fill:'#bada55',stroke:'#000000',sw:1,op:1,fontSize:14,starPts:5,cornerR:6,arcAngle:180,gridSnap:0,showGrid:false,els:[],hist:[[]],hi:0,selId:null,icons:[],iname:'icon',showCode:false,drawing:false,startPt:null,curPt:null,polyPts:[],pencilPts:[],bezPts:[],dragOff:null};
 
-let state = {
-  canvasW: 64, canvasH: 64, canvasBg: 'none',
-  tool: 'rect',
-  fill: '#bada55', stroke: '#000000', strokeWidth: 1, opacity: 1,
-  fontSize: 12, starPoints: 5, cornerRadius: 6, arcAngle: 180,
-  gridSnap: 0, showGrid: false,
-  elements: [],
-  history: [[]], histIdx: 0,
-  selectedId: null,
-  icons: [],
-  iconName: 'icon',
-  showCode: false,
-  drawing: false, startPt: null, currentPt: null,
-  polyPoints: [],
-  pencilPoints: [],
-  bezierStep: 0, bezierPts: [],
-  dragOffset: null,
-};
+function uid(){return 'e'+Math.random().toString(36).slice(2,8)}
+function hexRgb(h){if(!h||h==='none')return{r:0,g:0,b:0};h=h.replace('#','');return{r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)}}
+function rgbHex(r,g,b){return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
+function snap(v){return S.gridSnap>0?Math.round(v/S.gridSnap)*S.gridSnap:Math.round(v*100)/100}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function svgPt(e){const r=svgEl.getBoundingClientRect();return{x:snap((e.clientX-r.left)*S.cw/r.width),y:snap((e.clientY-r.top)*S.ch/r.height)}}
 
-const $ = s => document.querySelector(s);
-const $$ = s => document.querySelectorAll(s);
-let svgEl, canvasWrap;
+function pushH(a){S.hist=S.hist.slice(0,S.hi+1);S.hist.push(JSON.parse(JSON.stringify(a)));S.hi=S.hist.length-1;S.els=a}
+function undo(){if(S.hi>0){S.hi--;S.els=JSON.parse(JSON.stringify(S.hist[S.hi]));S.selId=null;render()}}
+function redo(){if(S.hi<S.hist.length-1){S.hi++;S.els=JSON.parse(JSON.stringify(S.hist[S.hi]));S.selId=null;render()}}
 
-function uid() { return 'el_' + Math.random().toString(36).slice(2, 9); }
+function polyPts(cx,cy,r,n,sa=-Math.PI/2){const p=[];for(let i=0;i<n;i++){const a=sa+2*Math.PI*i/n;p.push(`${(cx+r*Math.cos(a)).toFixed(2)},${(cy+r*Math.sin(a)).toFixed(2)}`);}return p.join(' ')}
+function diamondPts(x,y,w,h){return `${x+w/2},${y} ${x+w},${y+h/2} ${x+w/2},${y+h} ${x},${y+h/2}`}
+function crossPts(x,y,w,h){const t=Math.min(w,h)*.3,cx=x+w/2,cy=y+h/2;return `${cx-t},${y} ${cx+t},${y} ${cx+t},${cy-t} ${x+w},${cy-t} ${x+w},${cy+t} ${cx+t},${cy+t} ${cx+t},${y+h} ${cx-t},${y+h} ${cx-t},${cy+t} ${x},${cy+t} ${x},${cy-t} ${cx-t},${cy-t}`}
+function starPts(cx,cy,oR,iR,n){const p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,r=i%2===0?oR:iR;p.push(`${(cx+r*Math.cos(a)).toFixed(2)},${(cy+r*Math.sin(a)).toFixed(2)}`);}return p.join(' ')}
+function arcD(cx,cy,r,sd,ed){const s=sd*Math.PI/180,e=ed*Math.PI/180;return `M ${(cx+r*Math.cos(s)).toFixed(2)} ${(cy+r*Math.sin(s)).toFixed(2)} A ${r} ${r} 0 ${Math.abs(ed-sd)>180?1:0} 1 ${(cx+r*Math.cos(e)).toFixed(2)} ${(cy+r*Math.sin(e)).toFixed(2)}`}
+function parsePts(s){return s.split(/\s+/).filter(Boolean).map(p=>{const[x,y]=p.split(',');return{x:+x,y:+y}})}
+function ptsBbox(pts){if(!pts.length)return{x:0,y:0,w:0,h:0};const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)}}
 
-function hexToRgb(h) {
-  if (!h || h === 'none') return {r:0,g:0,b:0};
-  h = h.replace('#','');
-  return {r:parseInt(h.slice(0,2),16), g:parseInt(h.slice(2,4),16), b:parseInt(h.slice(4,6),16)};
-}
-function rgbToHex(r,g,b) {
-  return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
-}
-
-function snap(v) {
-  return state.gridSnap > 0 ? Math.round(v/state.gridSnap)*state.gridSnap : Math.round(v*10)/10;
-}
-
-function getSvgPt(e) {
-  const r = svgEl.getBoundingClientRect();
-  const sx = state.canvasW / r.width, sy = state.canvasH / r.height;
-  return {x: snap((e.clientX - r.left)*sx), y: snap((e.clientY - r.top)*sy)};
-}
-
-// ── Element to SVG string ──
-function elToSvg(el) {
-  const a = [];
-  const pushAttr = (k,v) => { if(v!==undefined && v!==null) a.push(`${k}="${v}"`); };
-  const f = el.fill !== undefined ? el.fill : 'none';
-  const sk = el.stroke || 'none';
-  const sw = el.strokeWidth || 0;
-  const op = el.opacity !== undefined && el.opacity < 1 ? el.opacity : null;
-  const rot = el.rotation ? el.rotation : 0;
-  const fh = el.flipH || false, fv = el.flipV || false;
-  let transform = '';
-  // compute center for transform
-  let cx=0,cy=0;
-  if(el.type==='rect'||el.type==='roundrect'){cx=el.x+el.w/2;cy=el.y+el.h/2;}
-  else if(el.type==='circle'){cx=el.cx;cy=el.cy;}
-  else if(el.type==='ellipse'){cx=el.cx;cy=el.cy;}
-  else if(el.type==='line'||el.type==='arrow'){cx=(el.x1+el.x2)/2;cy=(el.y1+el.y2)/2;}
-  else if(el.type==='text'){cx=el.x;cy=el.y;}
-  // polygon types: compute centroid from points string
-  else if(el.points){
-    const pts=el.points.split(' ').map(p=>{const[x,y]=p.split(',');return{x:+x,y:+y};});
-    cx=pts.reduce((s,p)=>s+p.x,0)/pts.length;
-    cy=pts.reduce((s,p)=>s+p.y,0)/pts.length;
-  }
-  else if(el.type==='path'||el.type==='pencil'||el.type==='arc'||el.type==='bezier'){
-    // approximate from bounds
-    cx=el._cx||0;cy=el._cy||0;
-  }
-  const transforms=[];
-  if(rot) transforms.push(`rotate(${rot} ${cx} ${cy})`);
-  if(fh) transforms.push(`translate(${2*cx} 0) scale(-1 1)`);
-  if(fv) transforms.push(`translate(0 ${2*cy}) scale(1 -1)`);
-  if(transforms.length) transform=transforms.join(' ');
-
-  switch(el.type) {
-    case 'rect':
-      return `<rect x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'roundrect':
-      return `<rect x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" rx="${el.rx||0}" ry="${el.ry||0}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'circle':
-      return `<circle cx="${el.cx}" cy="${el.cy}" r="${el.r}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'ellipse':
-      return `<ellipse cx="${el.cx}" cy="${el.cy}" rx="${el.rx}" ry="${el.ry}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'line':
-      return `<line x1="${el.x1}" y1="${el.y1}" x2="${el.x2}" y2="${el.y2}" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'arrow': {
-      const mid = `arrow_${el.id}`;
-      const dx=el.x2-el.x1,dy=el.y2-el.y1,len=Math.sqrt(dx*dx+dy*dy);
-      const hs=Math.min(len*0.3, Math.max(6, sw*3));
-      return `<defs><marker id="${mid}" markerWidth="${hs}" markerHeight="${hs}" refX="${hs}" refY="${hs/2}" orient="auto"><polygon points="0 0, ${hs} ${hs/2}, 0 ${hs}" fill="${sk!=='none'?sk:'#000'}" /></marker></defs><line x1="${el.x1}" y1="${el.y1}" x2="${el.x2}" y2="${el.y2}" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}" marker-end="url(#${mid})"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    }
-    case 'polygon': case 'triangle': case 'diamond': case 'hexagon': case 'cross': case 'star':
-      return `<polygon points="${el.points}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'polyline':
-      return `<polyline points="${el.points}" fill="none" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'text':
-      return `<text x="${el.x}" y="${el.y}" font-size="${el.fontSize||12}" font-family="${el.fontFamily||'sans-serif'}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``}>${escHtml(el.text||'')}</text>`;
-    case 'pencil':
-      return `<path d="${el.d}" fill="none" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}" stroke-linecap="round" stroke-linejoin="round"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'arc':
-      return `<path d="${el.d}" fill="${f}" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    case 'bezier':
-      return `<path d="${el.d}" fill="none" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}"${op?` opacity="${op}"`:``}${transform?` transform="${transform}"`:``} />`;
-    default: return '';
+function elBounds(el){
+  switch(el.type){
+    case 'rect':case 'roundrect':return{x:el.x,y:el.y,w:el.w,h:el.h};
+    case 'circle':return{x:el.cx-el.r,y:el.cy-el.r,w:el.r*2,h:el.r*2};
+    case 'ellipse':return{x:el.cx-el.rx,y:el.cy-el.ry,w:el.rx*2,h:el.ry*2};
+    case 'line':case 'arrow':return{x:Math.min(el.x1,el.x2),y:Math.min(el.y1,el.y2),w:Math.abs(el.x2-el.x1)||1,h:Math.abs(el.y2-el.y1)||1};
+    case 'text':return{x:el.x,y:el.y-(el.fontSize||14),w:(el.text?.length||1)*(el.fontSize||14)*.55,h:el.fontSize||14};
+    default:if(el.points)return ptsBbox(parsePts(el.points));return el._bb||{x:0,y:0,w:0,h:0};
   }
 }
+function elCenter(el){const b=elBounds(el);return{x:b.x+b.w/2,y:b.y+b.h/2}}
 
-function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-
-function buildSvgStr(els, w, h, bg) {
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">\n`;
-  if(bg && bg!=='none') s += `  <rect width="${w}" height="${h}" fill="${bg}" />\n`;
-  for(const el of els) s += '  '+elToSvg(el)+'\n';
-  s += '</svg>';
-  return s;
-}
-
-// ── Hit testing ──
-function hitTest(el, px, py) {
-  switch(el.type) {
-    case 'rect': case 'roundrect':
-      return px>=el.x && px<=el.x+el.w && py>=el.y && py<=el.y+el.h;
-    case 'circle': { const dx=px-el.cx,dy=py-el.cy; return dx*dx+dy*dy<=el.r*el.r; }
-    case 'ellipse': { const dx=(px-el.cx)/el.rx,dy=(py-el.cy)/el.ry; return dx*dx+dy*dy<=1; }
-    case 'line': case 'arrow': {
-      const d=Math.abs((el.y2-el.y1)*px-(el.x2-el.x1)*py+el.x2*el.y1-el.y2*el.x1)/Math.sqrt((el.y2-el.y1)**2+(el.x2-el.x1)**2);
-      const minx=Math.min(el.x1,el.x2)-4,maxx=Math.max(el.x1,el.x2)+4;
-      const miny=Math.min(el.y1,el.y2)-4,maxy=Math.max(el.y1,el.y2)+4;
-      return d<4 && px>=minx && px<=maxx && py>=miny && py<=maxy;
+function hitTest(el,px,py){
+  const pad=Math.max((el.strokeWidth||0)/2,3);
+  switch(el.type){
+    case 'rect':case 'roundrect':return px>=el.x-pad&&px<=el.x+el.w+pad&&py>=el.y-pad&&py<=el.y+el.h+pad;
+    case 'circle':{const dx=px-el.cx,dy=py-el.cy;return Math.sqrt(dx*dx+dy*dy)<=el.r+pad}
+    case 'ellipse':{const dx=(px-el.cx)/(el.rx+pad),dy=(py-el.cy)/(el.ry+pad);return dx*dx+dy*dy<=1}
+    case 'line':case 'arrow':{
+      const len=Math.sqrt((el.y2-el.y1)**2+(el.x2-el.x1)**2);
+      if(len<1)return Math.abs(px-el.x1)<pad+2&&Math.abs(py-el.y1)<pad+2;
+      const d=Math.abs((el.y2-el.y1)*px-(el.x2-el.x1)*py+el.x2*el.y1-el.y2*el.x1)/len;
+      if(d>pad+3)return false;
+      const t=((px-el.x1)*(el.x2-el.x1)+(py-el.y1)*(el.y2-el.y1))/(len*len);
+      return t>=-0.05&&t<=1.05;
     }
-    case 'text':
-      return px>=el.x && px<=el.x+(el.text?.length||1)*(el.fontSize||12)*.6 && py>=el.y-(el.fontSize||12) && py<=el.y;
-    case 'polygon': case 'triangle': case 'diamond': case 'hexagon': case 'cross': case 'star': {
-      const pts = el.points.split(' ').map(p=>{const[x,y]=p.split(',');return{x:+x,y:+y};});
-      return pointInPolygon(px,py,pts);
-    }
-    case 'pencil': case 'arc': case 'bezier': case 'polyline': {
-      // rough bounding box
-      if(el._bbox) return px>=el._bbox.x-4&&px<=el._bbox.x+el._bbox.w+4&&py>=el._bbox.y-4&&py<=el._bbox.y+el._bbox.h+4;
+    case 'text':{const b=elBounds(el);return px>=b.x-2&&px<=b.x+b.w+2&&py>=b.y-2&&py<=b.y+b.h+2}
+    default:
+      if(el.points){const pts=parsePts(el.points);if(ptInPoly(px,py,pts))return true;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,len=Math.sqrt(dx*dx+dy*dy);if(len<1)continue;const d=Math.abs(dy*px-dx*py+pts[i].x*pts[j].y-pts[i].y*pts[j].x)/len;if(d<pad+2){const t=((px-pts[j].x)*dx+(py-pts[j].y)*dy)/(len*len);if(t>=0&&t<=1)return true}}return false}
+      const bb=el._bb;if(bb)return px>=bb.x-pad&&px<=bb.x+bb.w+pad&&py>=bb.y-pad&&py<=bb.y+bb.h+pad;
       return false;
-    }
-    default: return false;
   }
 }
+function ptInPoly(px,py,pts){let inside=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const xi=pts[i].x,yi=pts[i].y,xj=pts[j].x,yj=pts[j].y;if(((yi>py)!==(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi))inside=!inside}return inside}
 
-function pointInPolygon(px,py,pts){
-  let inside=false;
-  for(let i=0,j=pts.length-1;i<pts.length;j=i++){
-    const xi=pts[i].x,yi=pts[i].y,xj=pts[j].x,yj=pts[j].y;
-    if(((yi>py)!==(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi)) inside=!inside;
+let _ac=0;
+function el2svg(el){
+  const f=el.fill!==undefined?el.fill:'none',sk=el.stroke||'none',sw=el.strokeWidth||0;
+  const op=el.opacity!==undefined&&el.opacity<1?` opacity="${el.opacity}"`:'';
+  const c=elCenter(el);const trs=[];
+  if(el.rotation)trs.push(`rotate(${el.rotation} ${c.x.toFixed(2)} ${c.y.toFixed(2)})`);
+  if(el.flipH)trs.push(`translate(${(2*c.x).toFixed(2)} 0) scale(-1 1)`);
+  if(el.flipV)trs.push(`translate(0 ${(2*c.y).toFixed(2)}) scale(1 -1)`);
+  const tf=trs.length?` transform="${trs.join(' ')}"`:'';
+  switch(el.type){
+    case 'rect':return `<rect x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op}${tf}/>`;
+    case 'roundrect':return `<rect x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" rx="${el.rx||0}" ry="${el.ry||0}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op}${tf}/>`;
+    case 'circle':return `<circle cx="${el.cx}" cy="${el.cy}" r="${el.r}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op}${tf}/>`;
+    case 'ellipse':return `<ellipse cx="${el.cx}" cy="${el.cy}" rx="${el.rx}" ry="${el.ry}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op}${tf}/>`;
+    case 'line':return `<line x1="${el.x1}" y1="${el.y1}" x2="${el.x2}" y2="${el.y2}" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}"${op}${tf}/>`;
+    case 'arrow':{const mid='_a'+(_ac++),hs=Math.max(6,(sw||1)*3.5);return `<defs><marker id="${mid}" markerWidth="${hs}" markerHeight="${hs}" refX="${hs*.9}" refY="${hs/2}" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,${hs} ${hs/2},0 ${hs}" fill="${sk!=='none'?sk:'#000'}"/></marker></defs><line x1="${el.x1}" y1="${el.y1}" x2="${el.x2}" y2="${el.y2}" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}" marker-end="url(#${mid})"${op}${tf}/>`}
+    case 'polygon':case 'triangle':case 'diamond':case 'hexagon':case 'cross':case 'star':return `<polygon points="${el.points}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op}${tf}/>`;
+    case 'polyline':return `<polyline points="${el.points}" fill="none" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}"${op}${tf}/>`;
+    case 'text':return `<text x="${el.x}" y="${el.y}" font-size="${el.fontSize||14}" font-family="${el.fontFamily||'sans-serif'}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${op}${tf}>${escH(el.text||'')}</text>`;
+    case 'pencil':return `<path d="${el.d}" fill="none" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}" stroke-linecap="round" stroke-linejoin="round"${op}${tf}/>`;
+    case 'arc':return `<path d="${el.d}" fill="${f}" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}"${op}${tf}/>`;
+    case 'bezier':return `<path d="${el.d}" fill="none" stroke="${sk!=='none'?sk:'#000'}" stroke-width="${sw||1}"${op}${tf}/>`;
+    default:return '';
   }
-  return inside;
 }
+function buildSvg(els,w,h,bg){_ac=0;let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">\n`;if(bg&&bg!=='none')s+=`  <rect width="${w}" height="${h}" fill="${bg}"/>\n`;for(const el of els)s+='  '+el2svg(el)+'\n';return s+'</svg>'}
 
-function getElBounds(el) {
-  switch(el.type) {
-    case 'rect': case 'roundrect': return {x:el.x,y:el.y,w:el.w,h:el.h};
-    case 'circle': return {x:el.cx-el.r,y:el.cy-el.r,w:el.r*2,h:el.r*2};
-    case 'ellipse': return {x:el.cx-el.rx,y:el.cy-el.ry,w:el.rx*2,h:el.ry*2};
-    case 'line': case 'arrow': return {x:Math.min(el.x1,el.x2),y:Math.min(el.y1,el.y2),w:Math.abs(el.x2-el.x1),h:Math.abs(el.y2-el.y1)};
-    case 'text': return {x:el.x,y:el.y-(el.fontSize||12),w:(el.text?.length||1)*(el.fontSize||12)*.6,h:el.fontSize||12};
-    default: return el._bbox || {x:0,y:0,w:0,h:0};
-  }
-}
+function selEl(){return S.selId?S.els.find(e=>e.id===S.selId):null}
+function updateSel(props){if(!S.selId)return;S.els=S.els.map(e=>e.id===S.selId?{...e,...props}:e);pushH([...S.els]);render()}
 
-function getElCenter(el) {
-  const b = getElBounds(el);
-  return {x:b.x+b.w/2, y:b.y+b.h/2};
-}
+function render(){renderCanvas();renderToolbar();renderSidebar();renderInfo();$('#btn-undo').disabled=S.hi<=0;$('#btn-redo').disabled=S.hi>=S.hist.length-1}
 
-// ── History ──
-function pushHistory(newEls) {
-  const h = state.history.slice(0, state.histIdx+1);
-  h.push(JSON.parse(JSON.stringify(newEls)));
-  state.history = h;
-  state.histIdx = h.length-1;
-  state.elements = newEls;
-}
-
-function undo() {
-  if(state.histIdx>0){state.histIdx--;state.elements=JSON.parse(JSON.stringify(state.history[state.histIdx]));render();}
-}
-function redo() {
-  if(state.histIdx<state.history.length-1){state.histIdx++;state.elements=JSON.parse(JSON.stringify(state.history[state.histIdx]));render();}
-}
-
-// ── Shape generators ──
-function makePolygonPts(cx,cy,r,n,startAngle=-Math.PI/2){
-  const pts=[];
-  for(let i=0;i<n;i++){
-    const a=startAngle+2*Math.PI*i/n;
-    pts.push(`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`);
-  }
-  return pts.join(' ');
-}
-
-function makeDiamondPts(x,y,w,h){
-  return `${x+w/2},${y} ${x+w},${y+h/2} ${x+w/2},${y+h} ${x},${y+h/2}`;
-}
-
-function makeCrossPts(x,y,w,h){
-  const t=Math.min(w,h)*0.3;
-  const cx=x+w/2,cy=y+h/2;
-  return `${cx-t},${y} ${cx+t},${y} ${cx+t},${cy-t} ${x+w},${cy-t} ${x+w},${cy+t} ${cx+t},${cy+t} ${cx+t},${y+h} ${cx-t},${y+h} ${cx-t},${cy+t} ${x},${cy+t} ${x},${cy-t} ${cx-t},${cy-t}`;
-}
-
-function makeStarPts(cx,cy,outerR,innerR,n){
-  const pts=[];
-  for(let i=0;i<n*2;i++){
-    const a=Math.PI*i/n-Math.PI/2;
-    const r=i%2===0?outerR:innerR;
-    pts.push(`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`);
-  }
-  return pts.join(' ');
-}
-
-function makeArcD(cx,cy,r,startDeg,endDeg){
-  const s=startDeg*Math.PI/180, e=endDeg*Math.PI/180;
-  const sx=cx+r*Math.cos(s), sy=cy+r*Math.sin(s);
-  const ex=cx+r*Math.cos(e), ey=cy+r*Math.sin(e);
-  const large=Math.abs(endDeg-startDeg)>180?1:0;
-  return `M ${sx} ${sy} A ${r} ${r} 0 ${large} 1 ${ex} ${ey}`;
-}
-
-// ── Rendering ──
-function render() {
-  renderCanvas();
-  renderToolbar();
-  renderSidebar();
-  renderInfo();
-  $('#btn-undo').disabled = state.histIdx<=0;
-  $('#btn-redo').disabled = state.histIdx>=state.history.length-1;
-}
-
-function renderCanvas() {
-  const s = state, w=s.canvasW, h=s.canvasH;
-  const scale = Math.min(500/w, 500/h, 10);
-  svgEl.setAttribute('width', w*scale);
-  svgEl.setAttribute('height', h*scale);
-  svgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svgEl.style.cursor = s.tool==='select'?'default':'crosshair';
-
-  let html = '';
-  if(s.canvasBg && s.canvasBg!=='none') html+=`<rect width="${w}" height="${h}" fill="${s.canvasBg}" />`;
-  if(s.showGrid && s.gridSnap>0){
-    html+='<g opacity="0.15">';
-    for(let i=1;i<w/s.gridSnap;i++) html+=`<line x1="${i*s.gridSnap}" y1="0" x2="${i*s.gridSnap}" y2="${h}" stroke="${'var(--accent)'}" stroke-width="0.5"/>`;
-    for(let i=1;i<h/s.gridSnap;i++) html+=`<line x1="0" y1="${i*s.gridSnap}" x2="${w}" y2="${i*s.gridSnap}" stroke="${'var(--accent)'}" stroke-width="0.5"/>`;
-    html+='</g>';
-  }
-  for(const el of s.elements) html+=elToSvg(el);
-  // ghost
+function renderCanvas(){
+  _ac=0;const w=S.cw,h=S.ch;
+  const maxPx=Math.min(window.innerWidth-370,window.innerHeight-100,600);
+  const scale=Math.min(maxPx/w,maxPx/h,12);
+  svgEl.setAttribute('width',Math.round(w*scale));svgEl.setAttribute('height',Math.round(h*scale));
+  svgEl.setAttribute('viewBox',`0 0 ${w} ${h}`);svgEl.style.cursor=S.tool==='select'?'default':'crosshair';
+  let html='';
+  if(S.cbg&&S.cbg!=='none')html+=`<rect width="${w}" height="${h}" fill="${S.cbg}"/>`;
+  if(S.showGrid&&S.gridSnap>0){html+='<g opacity="0.12" stroke="#bada55" stroke-width="0.3">';for(let i=1;i*S.gridSnap<w;i++)html+=`<line x1="${i*S.gridSnap}" y1="0" x2="${i*S.gridSnap}" y2="${h}"/>`;for(let i=1;i*S.gridSnap<h;i++)html+=`<line x1="0" y1="${i*S.gridSnap}" x2="${w}" y2="${i*S.gridSnap}"/>`;html+='</g>'}
+  for(const el of S.els)html+=el2svg(el);
   html+=renderGhost();
-  // selection box
-  if(s.selectedId){
-    const el=s.elements.find(e=>e.id===s.selectedId);
-    if(el){
-      const b=getElBounds(el);
-      html+=`<rect x="${b.x-2}" y="${b.y-2}" width="${b.w+4}" height="${b.h+4}" fill="none" stroke="#bada55" stroke-width="0.8" stroke-dasharray="3,2" />`;
-    }
-  }
-  svgEl.innerHTML = html;
+  if(S.selId){const el=selEl();if(el){const b=elBounds(el);html+=`<rect x="${b.x-2}" y="${b.y-2}" width="${b.w+4}" height="${b.h+4}" fill="none" stroke="#bada55" stroke-width="${Math.max(.5,1/scale)}" stroke-dasharray="2,1.5"/>`;}}
+  svgEl.innerHTML=html;
 }
 
-function renderGhost() {
-  const s=state;
-  if(!s.drawing||!s.startPt||!s.currentPt) {
-    // polyline/polygon preview
-    if(s.polyPoints.length>0){
-      return `<polyline points="${s.polyPoints.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" opacity="0.5" stroke-dasharray="2,2"/>`;
-    }
-    // bezier preview
-    if(s.bezierPts.length>0 && s.bezierPts.length<4){
-      const pts=s.bezierPts;
-      let d=`M ${pts[0].x} ${pts[0].y}`;
-      for(let i=1;i<pts.length;i++) d+=` L ${pts[i].x} ${pts[i].y}`;
-      return `<path d="${d}" fill="none" stroke="${s.stroke}" stroke-width="1" opacity="0.4" stroke-dasharray="2,2"/>` +
-        pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="2" fill="#bada55" opacity="0.7"/>`).join('');
-    }
+function renderGhost(){
+  if(!S.drawing){
+    if(S.polyPts.length>0)return `<polyline points="${S.polyPts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="${S.stroke}" stroke-width="${S.sw}" opacity="0.5" stroke-dasharray="2,2"/>`;
+    if(S.bezPts.length>0&&S.bezPts.length<4){let d=`M ${S.bezPts[0].x} ${S.bezPts[0].y}`;for(let i=1;i<S.bezPts.length;i++)d+=` L ${S.bezPts[i].x} ${S.bezPts[i].y}`;return `<path d="${d}" fill="none" stroke="${S.stroke}" stroke-width="0.8" opacity="0.4" stroke-dasharray="2,2"/>`+S.bezPts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="1.5" fill="#bada55" opacity="0.8"/>`).join('')}
     return '';
   }
-  const x1=Math.min(s.startPt.x,s.currentPt.x),y1=Math.min(s.startPt.y,s.currentPt.y);
-  const w=Math.abs(s.currentPt.x-s.startPt.x),h=Math.abs(s.currentPt.y-s.startPt.y);
-  const gs=`fill="${s.fill}" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" opacity="0.45"`;
-  switch(s.tool){
-    case 'rect': return `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" ${gs}/>`;
-    case 'roundrect': return `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="${s.cornerRadius}" ry="${s.cornerRadius}" ${gs}/>`;
-    case 'circle': { const r=Math.sqrt(w*w+h*h)/2; return `<circle cx="${s.startPt.x}" cy="${s.startPt.y}" r="${r}" ${gs}/>`; }
-    case 'ellipse': return `<ellipse cx="${x1+w/2}" cy="${y1+h/2}" rx="${w/2}" ry="${h/2}" ${gs}/>`;
-    case 'line': return `<line x1="${s.startPt.x}" y1="${s.startPt.y}" x2="${s.currentPt.x}" y2="${s.currentPt.y}" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" opacity="0.45"/>`;
-    case 'arrow': return `<line x1="${s.startPt.x}" y1="${s.startPt.y}" x2="${s.currentPt.x}" y2="${s.currentPt.y}" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" opacity="0.45"/>`;
-    case 'triangle': return `<polygon points="${x1+w/2},${y1} ${x1},${y1+h} ${x1+w},${y1+h}" ${gs}/>`;
-    case 'diamond': return `<polygon points="${makeDiamondPts(x1,y1,w,h)}" ${gs}/>`;
-    case 'hexagon': return `<polygon points="${makePolygonPts(x1+w/2,y1+h/2,Math.min(w,h)/2,6)}" ${gs}/>`;
-    case 'cross': return `<polygon points="${makeCrossPts(x1,y1,w,h)}" ${gs}/>`;
-    case 'star': return `<polygon points="${makeStarPts(x1+w/2,y1+h/2,Math.min(w,h)/2,Math.min(w,h)*0.2,s.starPoints)}" ${gs}/>`;
-    case 'arc': { const r=Math.sqrt(w*w+h*h)/2; const d=makeArcD(s.startPt.x,s.startPt.y,r,0,s.arcAngle); return `<path d="${d}" fill="none" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" opacity="0.45"/>`; }
-    case 'pencil': {
-      if(s.pencilPoints.length<2) return '';
-      let d=`M ${s.pencilPoints[0].x} ${s.pencilPoints[0].y}`;
-      for(let i=1;i<s.pencilPoints.length;i++) d+=` L ${s.pencilPoints[i].x} ${s.pencilPoints[i].y}`;
-      return `<path d="${d}" fill="none" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(!S.startPt||!S.curPt)return '';
+  const x1=Math.min(S.startPt.x,S.curPt.x),y1=Math.min(S.startPt.y,S.curPt.y),w=Math.abs(S.curPt.x-S.startPt.x),h=Math.abs(S.curPt.y-S.startPt.y);
+  const gs=`fill="${S.fill}" stroke="${S.stroke}" stroke-width="${S.sw}" opacity="0.4"`,ls=`stroke="${S.stroke}" stroke-width="${S.sw}" opacity="0.4"`;
+  switch(S.tool){
+    case 'rect':return `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" ${gs}/>`;
+    case 'roundrect':return `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="${S.cornerR}" ry="${S.cornerR}" ${gs}/>`;
+    case 'circle':{const r=Math.sqrt(w*w+h*h)/2;return `<circle cx="${S.startPt.x}" cy="${S.startPt.y}" r="${r}" ${gs}/>`}
+    case 'ellipse':return `<ellipse cx="${x1+w/2}" cy="${y1+h/2}" rx="${w/2}" ry="${h/2}" ${gs}/>`;
+    case 'line':case 'arrow':return `<line x1="${S.startPt.x}" y1="${S.startPt.y}" x2="${S.curPt.x}" y2="${S.curPt.y}" ${ls}/>`;
+    case 'triangle':return `<polygon points="${x1+w/2},${y1} ${x1},${y1+h} ${x1+w},${y1+h}" ${gs}/>`;
+    case 'diamond':return `<polygon points="${diamondPts(x1,y1,w,h)}" ${gs}/>`;
+    case 'hexagon':return `<polygon points="${polyPts(x1+w/2,y1+h/2,Math.min(w,h)/2,6)}" ${gs}/>`;
+    case 'cross':return `<polygon points="${crossPts(x1,y1,w,h)}" ${gs}/>`;
+    case 'star':return `<polygon points="${starPts(x1+w/2,y1+h/2,Math.min(w,h)/2,Math.min(w,h)*.2,S.starPts)}" ${gs}/>`;
+    case 'arc':{const r=Math.sqrt(w*w+h*h)/2;return `<path d="${arcD(S.startPt.x,S.startPt.y,r,0,S.arcAngle)}" fill="none" ${ls}/>`}
+    case 'pencil':{if(S.pencilPts.length<2)return '';let d=`M ${S.pencilPts[0].x} ${S.pencilPts[0].y}`;for(let i=1;i<S.pencilPts.length;i++)d+=` L ${S.pencilPts[i].x} ${S.pencilPts[i].y}`;return `<path d="${d}" fill="none" stroke="${S.stroke}" stroke-width="${S.sw}" opacity="0.5" stroke-linecap="round"/>`}
+    default:return '';
+  }
+}
+
+function renderToolbar(){
+  let h='';for(const t of TOOLS){if(t.id==='sep'){h+='<div class="tsep"></div>';continue}h+=`<button class="tbtn${S.tool===t.id?' on':''}" data-tool="${t.id}">${t.icon}<span class="tip">${t.label}</span></button>`}
+  $('#toolbar').innerHTML=h;
+  $$('.tbtn').forEach(b=>b.onclick=()=>{S.tool=b.dataset.tool;S.polyPts=[];S.pencilPts=[];S.bezPts=[];render()});
+}
+
+function renderInfo(){
+  let msg=`${S.cw}×${S.ch}px · ${S.els.length} elements`;
+  if(S.tool==='polyline'||S.tool==='polygon')msg+=' · Click points, double-click to finish';
+  else if(S.tool==='bezier')msg+=' · Click 4 points: start → ctrl1 → ctrl2 → end';
+  else if(S.tool==='pencil')msg+=' · Click and drag to draw';
+  $('#canvas-info').textContent=msg;
+}
+
+function renderSidebar(){
+  let h='';const sel=selEl();
+
+  // ── SELECTED ELEMENT PROPERTIES ──
+  if(sel){
+    h+=`<div><div class="stitle" style="color:var(--accent)">✦ ${sel.type.toUpperCase()} PROPERTIES</div>`;
+    switch(sel.type){
+      case 'rect':case 'roundrect':
+        h+=propRow('X','sel-x',sel.x)+propRow('Y','sel-y',sel.y)+propRow('W','sel-w',sel.w)+propRow('H','sel-h',sel.h);
+        if(sel.type==='roundrect')h+=propRow('Radius','sel-rx',sel.rx||0);
+        break;
+      case 'circle':h+=propRow('CX','sel-cx',sel.cx)+propRow('CY','sel-cy',sel.cy)+propRow('R','sel-r',sel.r);break;
+      case 'ellipse':h+=propRow('CX','sel-cx',sel.cx)+propRow('CY','sel-cy',sel.cy)+propRow('RX','sel-rx',sel.rx)+propRow('RY','sel-ry',sel.ry);break;
+      case 'line':case 'arrow':h+=propRow('X1','sel-x1',sel.x1)+propRow('Y1','sel-y1',sel.y1)+propRow('X2','sel-x2',sel.x2)+propRow('Y2','sel-y2',sel.y2);break;
+      case 'text':h+=propRow('X','sel-x',sel.x)+propRow('Y','sel-y',sel.y)+propRow('Size','sel-fs',sel.fontSize||14)+`<div class="prow"><span class="lbl">Text</span><input type="text" id="sel-txt" value="${escH(sel.text||'')}"></div>`;break;
     }
-    default: return '';
-  }
-}
-
-function renderToolbar() {
-  const tb=$('#toolbar');
-  let h='';
-  for(const t of TOOLS){
-    if(t.sep) h+=`<div class="tool-sep"></div>`;
-    h+=`<button class="tool-btn${state.tool===t.id?' active':''}" data-tool="${t.id}">
-      ${t.icon}<span class="tt">${t.label}</span>
-    </button>`;
-  }
-  tb.innerHTML=h;
-  tb.querySelectorAll('.tool-btn').forEach(b=>{
-    b.addEventListener('click',()=>{
-      state.tool=b.dataset.tool;
-      state.polyPoints=[];
-      state.pencilPoints=[];
-      state.bezierPts=[];
-      state.bezierStep=0;
-      render();
-    });
-  });
-}
-
-function renderInfo() {
-  const info = `${state.canvasW}×${state.canvasH}px · ${state.elements.length} elements`;
-  const extra = (state.tool==='polyline'||state.tool==='polygon') ? ' · Click to add points, double-click to finish' :
-    state.tool==='bezier' ? ' · Click: start → ctrl1 → ctrl2 → end' :
-    state.tool==='pencil' ? ' · Click and drag to draw freehand' : '';
-  $('#canvas-info').textContent = info + extra;
-}
-
-function renderSidebar() {
-  const s=state;
-  let h='';
-
-  // Canvas
-  h+=`<div><div class="section-title">Canvas</div>
-    <div class="row" style="margin-bottom:4px">
-      <span class="lbl">W</span><input type="number" class="sm-input" id="cw" value="${s.canvasW}" min="8" max="4096">
-      <span class="lbl">H</span><input type="number" class="sm-input" id="ch" value="${s.canvasH}" min="8" max="4096">
-    </div>
-    <div class="row-wrap">${[16,24,32,48,64,128,256,512].map(v=>
-      `<button class="chip${s.canvasW===v&&s.canvasH===v?' on':''}" data-size="${v}">${v}</button>`
-    ).join('')}</div>
-    <div class="row" style="margin-top:5px">
-      <span class="lbl">BG</span>
-      <div class="swatch${s.canvasBg==='none'?' none-sw':''}" style="${s.canvasBg!=='none'?`background:${s.canvasBg}`:''}"></div>
-      <input type="color" id="bg-color" value="${s.canvasBg==='none'?'#ffffff':s.canvasBg}" style="width:22px;height:22px;border:none;padding:0;cursor:pointer">
-      <button class="chip" id="bg-none">none</button>
-    </div>
-  </div>`;
-
-  // Grid
-  h+=`<div><div class="section-title">Grid</div>
-    <div class="row">
-      <label class="lbl" style="display:flex;align-items:center;gap:4px;cursor:pointer">
-        <input type="checkbox" id="show-grid" ${s.showGrid?'checked':''}>Show
-      </label>
-      <span class="lbl">Snap</span>
-      <input type="number" class="sm-input" id="grid-snap" value="${s.gridSnap}" min="0" max="128">
-    </div>
-  </div>`;
-
-  // Colors
-  h+=`<div><div class="section-title">Colors</div>`;
-  h+=colorPickerHtml('fill','Fill',s.fill);
-  h+=colorPickerHtml('stroke','Stroke',s.stroke);
-  h+=`<div class="row-wrap" style="margin-top:4px">${PRESETS.map(c=>
-    `<div class="swatch${c==='none'?' none-sw':''}" data-swatch="${c}" title="L:fill R:stroke · ${c}" style="${c!=='none'?`background:${c}`:''}${s.fill===c?';outline:2px solid var(--accent);outline-offset:-1px':''}"></div>`
-  ).join('')}</div>
-  <div style="font-size:9px;color:var(--text4);margin-top:3px">Left = fill · Right = stroke</div>
-  </div>`;
-
-  // Stroke & Opacity
-  h+=`<div><div class="section-title">Stroke & Opacity</div>
-    <label class="lbl">Width: ${s.strokeWidth}<br><input type="range" min="0" max="20" step="0.5" value="${s.strokeWidth}" id="sw-range" style="width:100%"></label>
-    <label class="lbl" style="margin-top:4px;display:block">Opacity: ${Math.round(s.opacity*100)}%<br><input type="range" min="0" max="1" step="0.05" value="${s.opacity}" id="op-range" style="width:100%"></label>
-  </div>`;
-
-  // Tool-specific
-  if(s.tool==='star') h+=`<div><div class="section-title">Star Points</div><div class="row"><span class="lbl">Points</span><input type="number" class="sm-input" id="star-pts" value="${s.starPoints}" min="3" max="24"></div></div>`;
-  if(s.tool==='roundrect') h+=`<div><div class="section-title">Corner Radius</div><div class="row"><span class="lbl">R</span><input type="number" class="sm-input" id="corner-r" value="${s.cornerRadius}" min="0" max="200"></div></div>`;
-  if(s.tool==='arc') h+=`<div><div class="section-title">Arc Angle</div><div class="row"><span class="lbl">°</span><input type="number" class="sm-input" id="arc-angle" value="${s.arcAngle}" min="1" max="359"><input type="range" min="1" max="359" value="${s.arcAngle}" id="arc-range" style="flex:1"></div></div>`;
-  if(s.tool==='text') h+=`<div><div class="section-title">Text</div><div class="row"><span class="lbl">Size</span><input type="number" class="sm-input" id="font-size" value="${s.fontSize}" min="4" max="400"></div></div>`;
-
-  // Selection
-  if(s.selectedId){
-    h+=`<div><div class="section-title">Selection</div>
-      <div class="row-wrap">
-        <button class="chip" id="sel-fwd">↑ Forward</button>
-        <button class="chip" id="sel-bck">↓ Back</button>
-        <button class="chip" id="sel-dup">⊕ Duplicate</button>
-        <button class="chip" id="sel-rot">↻ Rotate 15°</button>
-        <button class="chip" id="sel-fliph">⇔ Flip H</button>
-        <button class="chip" id="sel-flipv">⇕ Flip V</button>
-        <button class="btn-red" id="sel-del">Delete</button>
-      </div>
-    </div>`;
+    h+=miniColor('sf','Fill',sel.fill||'none')+miniColor('ss','Stroke',sel.stroke||'none');
+    h+=propRow('Str.W','sel-sw',sel.strokeWidth||0);
+    h+=`<div class="prow"><span class="lbl">Opacity</span><input type="range" min="0" max="1" step="0.05" value="${sel.opacity!==undefined?sel.opacity:1}" id="sel-op"><span class="lbl" style="min-width:26px">${Math.round((sel.opacity!==undefined?sel.opacity:1)*100)}%</span></div>`;
+    h+=`<div class="rwrap" style="margin-top:4px"><button class="chip" id="sa-fwd">↑ Fwd</button><button class="chip" id="sa-bck">↓ Back</button><button class="chip" id="sa-dup">⊕ Dup</button><button class="chip" id="sa-rot">↻ 15°</button><button class="chip" id="sa-fh">⇔ H</button><button class="chip" id="sa-fv">⇕ V</button><button class="btn-r" id="sa-del">Delete</button></div>`;
+    h+=`</div>`;
   }
 
-  // Export
-  h+=`<div><div class="section-title">Export</div>
-    <div class="row" style="margin-bottom:6px">
-      <span class="lbl">Name</span>
-      <input type="text" id="icon-name" value="${s.iconName}" style="flex:1">
-    </div>
-    <div class="row-wrap">
-      <button class="btn btn-accent" id="btn-dl">↓ SVG</button>
-      <button class="btn btn-blue" id="btn-copy">⎘ Copy</button>
-      <button class="btn btn-dark" id="btn-code">&lt;/&gt;</button>
-    </div>
-    <pre id="code-view" style="${s.showCode?'display:block':''}">${escHtml(buildSvgStr(s.elements,s.canvasW,s.canvasH,s.canvasBg))}</pre>
-  </div>`;
+  // ── DRAW SETTINGS ──
+  h+=`<div><div class="stitle">Draw Settings</div>`;
+  h+=miniColor('df','Fill',S.fill)+miniColor('ds','Stroke',S.stroke);
+  h+=`<div class="prow"><span class="lbl">Str.W</span><input type="range" min="0" max="20" step="0.5" value="${S.sw}" id="ds-sw" style="flex:1"><span class="lbl" style="min-width:18px">${S.sw}</span></div>`;
+  h+=`<div class="prow"><span class="lbl">Opacity</span><input type="range" min="0" max="1" step="0.05" value="${S.op}" id="ds-op" style="flex:1"><span class="lbl" style="min-width:26px">${Math.round(S.op*100)}%</span></div>`;
+  h+=`<div class="rwrap" style="margin-top:3px">${PRESETS.map(c=>`<div class="sw${c==='none'?' none':''}" data-sw="${c}" title="L:fill R:stroke · ${c}" style="${c!=='none'?`background:${c}`:''}${S.fill===c?';outline:2px solid var(--accent);outline-offset:-1px':''}"></div>`).join('')}</div>`;
+  h+=`<div style="font-size:8px;color:var(--text4);margin-top:2px">Left = fill · Right = stroke</div></div>`;
 
-  // Icon Library
-  h+=`<div><div class="section-title">Icon Library</div>
-    <button class="btn btn-purple" style="width:100%;margin-bottom:6px" id="btn-save-icon">+ Save Current Icon</button>`;
-  if(s.icons.length>0){
-    h+=`<div style="display:flex;flex-direction:column;gap:3px;max-height:180px;overflow:auto">`;
-    s.icons.forEach((ic,i)=>{
-      const preview = buildSvgStr(ic.elements,ic.w,ic.h,ic.bg).replace(/width="\d+"/,`width="20"`).replace(/height="\d+"/,`height="20"`);
-      h+=`<div class="icon-entry"><div class="preview">${preview}</div><span class="name">${escHtml(ic.name)}</span>
-        <button class="chip" data-load="${i}" style="padding:2px 5px;font-size:9px">Load</button>
-        <button class="chip" data-remove="${i}" style="padding:2px 4px;font-size:9px;color:var(--red);border-color:#633">✕</button>
-      </div>`;
-    });
-    h+=`</div><button class="btn btn-accent" style="width:100%;margin-top:6px" id="btn-sheet">◫ Build Icon Sheet</button>`;
-  }
+  // ── TOOL OPTIONS ──
+  if(S.tool==='star')h+=`<div><div class="stitle">Star</div>${propRow('Points','to-pts',S.starPts)}</div>`;
+  if(S.tool==='roundrect')h+=`<div><div class="stitle">Rounded Rect</div>${propRow('Radius','to-cr',S.cornerR)}</div>`;
+  if(S.tool==='arc')h+=`<div><div class="stitle">Arc</div><div class="prow"><span class="lbl">Angle</span><input type="range" min="1" max="359" value="${S.arcAngle}" id="to-arc" style="flex:1"><span class="lbl" style="min-width:24px">${S.arcAngle}°</span></div></div>`;
+  if(S.tool==='text')h+=`<div><div class="stitle">Text</div>${propRow('Size','to-fs',S.fontSize)}</div>`;
+
+  // ── CANVAS ──
+  h+=`<div><div class="stitle">Canvas</div><div class="row" style="margin-bottom:4px"><span class="lbl">W</span><input type="number" class="sml" id="cw" value="${S.cw}" min="8" max="4096"><span class="lbl">H</span><input type="number" class="sml" id="ch-in" value="${S.ch}" min="8" max="4096"></div>`;
+  h+=`<div class="rwrap">${[16,24,32,48,64,128,256,512].map(v=>`<button class="chip${S.cw===v&&S.ch===v?' on':''}" data-sz="${v}">${v}</button>`).join('')}</div>`;
+  h+=`<div class="row" style="margin-top:4px"><span class="lbl">BG</span><input type="color" id="bg-c" value="${S.cbg==='none'?'#ffffff':S.cbg}" style="width:22px;height:22px;border:none;padding:0;cursor:pointer"><button class="chip" id="bg-n">none</button></div></div>`;
+
+  // ── GRID ──
+  h+=`<div><div class="stitle">Grid</div><div class="row"><label class="lbl" style="display:flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" id="sg" ${S.showGrid?'checked':''}>Show</label><span class="lbl">Snap</span><input type="number" class="sml" id="gs" value="${S.gridSnap}" min="0" max="128"></div></div>`;
+
+  // ── ELEMENTS LIST ──
+  h+=`<div><div class="stitle">Elements (${S.els.length})</div>`;
+  if(S.els.length>0){h+=`<div style="max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:1px">`;for(let i=S.els.length-1;i>=0;i--){const el=S.els[i];h+=`<div class="elitem${el.id===S.selId?' sel':''}" data-eid="${el.id}"><span class="etype">${TOOL_ICONS[el.type]||'◻'}</span><span class="ename">${el.type}${el.text?' "'+escH(el.text.slice(0,8))+'"':''}</span></div>`}h+=`</div>`}
+  h+=`</div>`;
+
+  // ── EXPORT ──
+  h+=`<div><div class="stitle">Export</div><div class="row" style="margin-bottom:4px"><span class="lbl">Name</span><input type="text" id="iname" value="${escH(S.iname)}" style="flex:1"></div>`;
+  h+=`<div class="rwrap"><button class="btn btn-a" id="btn-dl">↓ SVG</button><button class="btn btn-b" id="btn-cp">⎘ Copy</button><button class="btn btn-d" id="btn-cd">&lt;/&gt;</button></div>`;
+  if(S.showCode)h+=`<pre id="code-box">${escH(buildSvg(S.els,S.cw,S.ch,S.cbg))}</pre>`;
+  h+=`</div>`;
+
+  // ── ICON LIBRARY ──
+  h+=`<div><div class="stitle">Icon Library</div><button class="btn btn-p" style="width:100%;margin-bottom:5px" id="btn-si">+ Save Icon</button>`;
+  if(S.icons.length>0){h+=`<div style="display:flex;flex-direction:column;gap:2px;max-height:130px;overflow:auto">`;S.icons.forEach((ic,i)=>{const prev=buildSvg(ic.els,ic.w,ic.h,ic.bg).replace(/width="\d+"/,'width="18"').replace(/height="\d+"/,'height="18"');h+=`<div class="ientry"><div class="iprev">${prev}</div><span class="iname">${escH(ic.name)}</span><button class="chip" data-ld="${i}" style="padding:2px 5px;font-size:9px">Load</button><button class="chip" data-rm="${i}" style="padding:2px 4px;font-size:9px;color:var(--red);border-color:#633">✕</button></div>`});h+=`</div><button class="btn btn-a" style="width:100%;margin-top:5px" id="btn-sh">◫ Build Sheet</button>`}
   h+=`</div>`;
 
   $('#sidebar').innerHTML=h;
   bindSidebar();
 }
 
-function colorPickerHtml(id, label, color){
-  const isNone = color==='none';
-  const rgb = hexToRgb(isNone?'#000000':color);
-  return `<div style="margin-bottom:6px">
-    <div class="lbl" style="margin-bottom:3px;text-transform:uppercase;letter-spacing:.08em;font-size:10px">${label}</div>
-    <div class="color-row">
-      <div class="swatch${isNone?' none-sw':''}" id="${id}-sw" style="${!isNone?`background:${color}`:''}; position:relative;cursor:pointer" data-toggle="${id}">
-        ${isNone?'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f66;font-size:13px;font-weight:700">∅</span>':''}
-      </div>
-      <input type="color" id="${id}-picker" value="${isNone?'#000000':color}" style="width:22px;height:22px;border:none;padding:0;cursor:pointer">
-      <input type="text" id="${id}-hex" value="${isNone?'none':color}" style="flex:1;font-family:'JetBrains Mono',monospace;font-size:11px">
-    </div>
-    <div class="rgb-row">
-      ${['R','G','B'].map((ch,i)=>`<div>
-        <input type="range" min="0" max="255" value="${[rgb.r,rgb.g,rgb.b][i]}" id="${id}-${ch.toLowerCase()}" style="width:100%;accent-color:${['#f44','#4f4','#44f'][i]};height:10px">
-        <div class="lbl">${ch}: ${[rgb.r,rgb.g,rgb.b][i]}</div>
-      </div>`).join('')}
-    </div>
-  </div>`;
+function propRow(l,id,v){return `<div class="prow"><span class="lbl">${l}</span><input type="number" id="${id}" value="${v}" step="any"></div>`}
+function miniColor(pfx,label,color){const isN=color==='none';return `<div class="prow"><span class="lbl">${label}</span><div class="mcol" style="flex:1"><div class="sw${isN?' none':''}" id="${pfx}-tog" style="${!isN?`background:${color};`:''}cursor:pointer" title="Toggle none"></div><input type="color" id="${pfx}-c" value="${isN?'#000000':color}"><input type="text" id="${pfx}-t" value="${isN?'none':color}" style="font-size:10px"></div></div>`}
+
+function bindMiniColor(pfx,fn,cur){
+  const t=$('#'+pfx+'-tog'),c=$('#'+pfx+'-c'),x=$('#'+pfx+'-t');
+  if(!c)return;
+  c.oninput=()=>fn(c.value);
+  x.onchange=()=>{const v=x.value.trim();if(v==='none'||/^#[0-9a-fA-F]{6}$/.test(v))fn(v)};
+  if(t)t.onclick=()=>fn(cur==='none'?'#000000':'none');
 }
 
 function bindSidebar(){
-  const s=state;
-  // Canvas size
-  const cw=$('#cw'), ch=$('#ch');
-  if(cw){cw.onchange=()=>{s.canvasW=Math.max(8,+cw.value);render();};ch.onchange=()=>{s.canvasH=Math.max(8,+ch.value);render();};}
-  $$('[data-size]').forEach(b=>b.onclick=()=>{s.canvasW=s.canvasH=+b.dataset.size;render();});
-  const bgc=$('#bg-color');if(bgc)bgc.oninput=()=>{s.canvasBg=bgc.value;render();};
-  const bgn=$('#bg-none');if(bgn)bgn.onclick=()=>{s.canvasBg='none';render();};
-  // Grid
-  const sg=$('#show-grid');if(sg)sg.onchange=()=>{s.showGrid=sg.checked;render();};
-  const gs=$('#grid-snap');if(gs)gs.onchange=()=>{s.gridSnap=Math.max(0,+gs.value);render();};
-  // Colors
-  bindColorPicker('fill','fill');
-  bindColorPicker('stroke','stroke');
-  $$('[data-swatch]').forEach(sw=>{
-    sw.addEventListener('click',()=>{s.fill=sw.dataset.swatch;render();});
-    sw.addEventListener('contextmenu',(e)=>{e.preventDefault();s.stroke=sw.dataset.swatch;render();});
-  });
-  // Stroke/Opacity
-  const swr=$('#sw-range');if(swr)swr.oninput=()=>{s.strokeWidth=+swr.value;renderSidebar();};
-  const opr=$('#op-range');if(opr)opr.oninput=()=>{s.opacity=+opr.value;renderSidebar();};
-  // Tool options
-  const sp=$('#star-pts');if(sp)sp.onchange=()=>{s.starPoints=Math.max(3,+sp.value);};
-  const cr=$('#corner-r');if(cr)cr.onchange=()=>{s.cornerRadius=Math.max(0,+cr.value);};
-  const aa=$('#arc-angle');if(aa){aa.onchange=()=>{s.arcAngle=Math.max(1,Math.min(359,+aa.value));render();};}
-  const ar=$('#arc-range');if(ar)ar.oninput=()=>{s.arcAngle=+ar.value;$('#arc-angle').value=ar.value;};
-  const fs=$('#font-size');if(fs)fs.onchange=()=>{s.fontSize=Math.max(4,+fs.value);};
-  // Selection
-  const sf=$('#sel-fwd');if(sf)sf.onclick=()=>moveEl(1);
-  const sb=$('#sel-bck');if(sb)sb.onclick=()=>moveEl(-1);
-  const sd=$('#sel-del');if(sd)sd.onclick=deleteSelected;
-  const sdup=$('#sel-dup');if(sdup)sdup.onclick=duplicateSelected;
-  const srot=$('#sel-rot');if(srot)srot.onclick=()=>rotateSelected(15);
-  const sfh=$('#sel-fliph');if(sfh)sfh.onclick=()=>flipSelected('h');
-  const sfv=$('#sel-flipv');if(sfv)sfv.onclick=()=>flipSelected('v');
-  // Export
-  const inm=$('#icon-name');if(inm)inm.onchange=()=>{s.iconName=inm.value;};
-  const bdl=$('#btn-dl');if(bdl)bdl.onclick=downloadSvg;
-  const bcp=$('#btn-copy');if(bcp)bcp.onclick=copySvg;
-  const bcd=$('#btn-code');if(bcd)bcd.onclick=()=>{s.showCode=!s.showCode;render();};
-  // Icon lib
-  const bsi=$('#btn-save-icon');if(bsi)bsi.onclick=saveIcon;
-  $$('[data-load]').forEach(b=>b.onclick=()=>loadIcon(+b.dataset.load));
-  $$('[data-remove]').forEach(b=>b.onclick=()=>removeIcon(+b.dataset.remove));
-  const bsh=$('#btn-sheet');if(bsh)bsh.onclick=showSheetBuilder;
-}
-
-function bindColorPicker(prefix, prop){
-  const picker=$(`#${prefix}-picker`);
-  const hex=$(`#${prefix}-hex`);
-  const tog=$(`#${prefix}-sw`);
-  const rr=$(`#${prefix}-r`),gg=$(`#${prefix}-g`),bb=$(`#${prefix}-b`);
-  if(!picker)return;
-  picker.oninput=()=>{state[prop]=picker.value;render();};
-  hex.onchange=()=>{const v=hex.value;if(v==='none'||/^#[0-9a-fA-F]{6}$/.test(v)){state[prop]=v;render();}};
-  if(tog)tog.onclick=()=>{state[prop]=state[prop]==='none'?'#000000':'none';render();};
-  if(rr)rr.oninput=()=>{const c=hexToRgb(state[prop]==='none'?'#000000':state[prop]);c.r=+rr.value;state[prop]=rgbToHex(c.r,c.g,c.b);render();};
-  if(gg)gg.oninput=()=>{const c=hexToRgb(state[prop]==='none'?'#000000':state[prop]);c.g=+gg.value;state[prop]=rgbToHex(c.r,c.g,c.b);render();};
-  if(bb)bb.oninput=()=>{const c=hexToRgb(state[prop]==='none'?'#000000':state[prop]);c.b=+bb.value;state[prop]=rgbToHex(c.r,c.g,c.b);render();};
-}
-
-// ── Selection actions ──
-function deleteSelected(){
-  if(!state.selectedId)return;
-  pushHistory(state.elements.filter(e=>e.id!==state.selectedId));
-  state.selectedId=null;render();
-}
-function moveEl(dir){
-  if(!state.selectedId)return;
-  const idx=state.elements.findIndex(e=>e.id===state.selectedId);
-  const ni=idx+dir;
-  if(ni<0||ni>=state.elements.length)return;
-  const a=[...state.elements];[a[idx],a[ni]]=[a[ni],a[idx]];
-  pushHistory(a);render();
-}
-function duplicateSelected(){
-  if(!state.selectedId)return;
-  const el=state.elements.find(e=>e.id===state.selectedId);
-  if(!el)return;
-  const dup=JSON.parse(JSON.stringify(el));
-  dup.id=uid();
-  // offset
-  if(dup.x!==undefined){dup.x+=4;dup.y+=4;}
-  if(dup.cx!==undefined){dup.cx+=4;dup.cy+=4;}
-  if(dup.x1!==undefined){dup.x1+=4;dup.y1+=4;dup.x2+=4;dup.y2+=4;}
-  pushHistory([...state.elements,dup]);
-  state.selectedId=dup.id;render();
-}
-function rotateSelected(deg){
-  if(!state.selectedId)return;
-  const els=state.elements.map(e=>{
-    if(e.id!==state.selectedId)return e;
-    return {...e, rotation: ((e.rotation||0)+deg)%360};
-  });
-  pushHistory(els);render();
-}
-function flipSelected(axis){
-  if(!state.selectedId)return;
-  const els=state.elements.map(e=>{
-    if(e.id!==state.selectedId)return e;
-    if(axis==='h') return {...e, flipH: !e.flipH};
-    return {...e, flipV: !e.flipV};
-  });
-  pushHistory(els);render();
-}
-
-// ── Export ──
-function downloadSvg(){
-  const str=buildSvgStr(state.elements,state.canvasW,state.canvasH,state.canvasBg);
-  const blob=new Blob([str],{type:'image/svg+xml'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=`${state.iconName}.svg`;a.click();URL.revokeObjectURL(a.href);
-}
-function copySvg(){
-  const str=buildSvgStr(state.elements,state.canvasW,state.canvasH,state.canvasBg);
-  navigator.clipboard.writeText(str).then(()=>{
-    const b=$('#btn-copy');if(b){b.textContent='✓ Copied';setTimeout(()=>{b.textContent='⎘ Copy';},1500);}
-  });
-}
-
-// ── Icon library ──
-function saveIcon(){
-  state.icons.push({name:state.iconName,w:state.canvasW,h:state.canvasH,bg:state.canvasBg,elements:JSON.parse(JSON.stringify(state.elements))});
-  render();
-}
-function loadIcon(i){
-  const ic=state.icons[i];
-  state.canvasW=ic.w;state.canvasH=ic.h;state.canvasBg=ic.bg;
-  pushHistory(JSON.parse(JSON.stringify(ic.elements)));render();
-}
-function removeIcon(i){state.icons.splice(i,1);render();}
-
-// ── Sheet builder ──
-function showSheetBuilder(){
-  const icons=state.icons;if(!icons.length)return;
-  let cols=4,gap=8,padding=16,showLabels=false;
-  const selected=new Set(icons.map((_,i)=>i));
-
-  const overlay=document.createElement('div');
-  overlay.className='modal-overlay';
-
-  function buildSheet(){
-    const sel=icons.filter((_,i)=>selected.has(i));
-    const maxW=Math.max(...sel.map(i=>i.w),32),maxH=Math.max(...sel.map(i=>i.h),32);
-    const rows=Math.ceil(sel.length/cols);
-    const lh=showLabels?16:0;
-    const tw=padding*2+cols*maxW+(cols-1)*gap;
-    const th=padding*2+rows*(maxH+lh)+(rows-1)*gap;
-    let inner='';
-    sel.forEach((ic,idx)=>{
-      const col=idx%cols,row=Math.floor(idx/cols);
-      const ox=padding+col*(maxW+gap)+(maxW-ic.w)/2;
-      const oy=padding+row*(maxH+lh+gap)+(maxH-ic.h)/2;
-      inner+=`<g transform="translate(${ox},${oy})">`;
-      if(ic.bg&&ic.bg!=='none') inner+=`<rect width="${ic.w}" height="${ic.h}" fill="${ic.bg}"/>`;
-      for(const el of ic.elements) inner+=elToSvg(el);
-      inner+=`</g>`;
-      if(showLabels){
-        const lx=padding+col*(maxW+gap)+maxW/2;
-        const ly=padding+row*(maxH+lh+gap)+maxH+12;
-        inner+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#888">${escHtml(ic.name)}</text>`;
-      }
-    });
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="${th}" viewBox="0 0 ${tw} ${th}">${inner}</svg>`;
+  const sel=selEl();
+  if(sel){
+    const nb=(id,prop,mn,mx)=>{const e=$('#'+id);if(e)e.onchange=()=>{updateSel({[prop]:clamp(parseFloat(e.value),mn??-9999,mx??9999)})}};
+    switch(sel.type){
+      case 'rect':case 'roundrect':nb('sel-x','x');nb('sel-y','y');nb('sel-w','w',.1);nb('sel-h','h',.1);if(sel.type==='roundrect'){const e=$('#sel-rx');if(e)e.onchange=()=>updateSel({rx:Math.max(0,+e.value),ry:Math.max(0,+e.value)})}break;
+      case 'circle':nb('sel-cx','cx');nb('sel-cy','cy');nb('sel-r','r',.1);break;
+      case 'ellipse':nb('sel-cx','cx');nb('sel-cy','cy');nb('sel-rx','rx',.1);nb('sel-ry','ry',.1);break;
+      case 'line':case 'arrow':nb('sel-x1','x1');nb('sel-y1','y1');nb('sel-x2','x2');nb('sel-y2','y2');break;
+      case 'text':nb('sel-x','x');nb('sel-y','y');nb('sel-fs','fontSize',1);{const e=$('#sel-txt');if(e)e.onchange=()=>updateSel({text:e.value})}break;
+    }
+    bindMiniColor('sf',v=>updateSel({fill:v}),sel.fill||'none');
+    bindMiniColor('ss',v=>updateSel({stroke:v}),sel.stroke||'none');
+    nb('sel-sw','strokeWidth',0,100);
+    {const e=$('#sel-op');if(e)e.oninput=()=>updateSel({opacity:+e.value})}
+    const b=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
+    b('sa-fwd',()=>moveEl(1));b('sa-bck',()=>moveEl(-1));b('sa-del',delSel);b('sa-dup',dupSel);b('sa-rot',()=>rotSel(15));b('sa-fh',()=>flipSel('h'));b('sa-fv',()=>flipSel('v'));
   }
 
-  function renderModal(){
-    const sheetSvg=buildSheet();
-    overlay.innerHTML=`<div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-        <h3 style="font-family:'Space Mono',monospace">Icon Sheet Builder</h3>
-        <button id="sheet-close" style="background:none;border:none;color:#888;font-size:18px;cursor:pointer">✕</button>
-      </div>
-      <div style="display:flex;gap:20px;flex-wrap:wrap">
-        <div style="flex:0 0 200px">
-          <div style="font-size:11px;color:var(--text2);margin-bottom:6px;text-transform:uppercase">Select Icons</div>
-          <div style="max-height:180px;overflow:auto;margin-bottom:10px">
-            ${icons.map((ic,i)=>`<label style="display:flex;align-items:center;gap:5px;padding:2px 0;color:var(--text);font-size:11px;cursor:pointer">
-              <input type="checkbox" data-si="${i}" ${selected.has(i)?'checked':''}>
-              ${escHtml(ic.name)}
-            </label>`).join('')}
-          </div>
-          <label class="lbl">Columns: ${cols}<br><input type="range" min="1" max="12" value="${cols}" id="sh-cols" style="width:100%"></label>
-          <label class="lbl" style="display:block;margin-top:4px">Gap: ${gap}px<br><input type="range" min="0" max="64" value="${gap}" id="sh-gap" style="width:100%"></label>
-          <label class="lbl" style="display:block;margin-top:4px">Padding: ${padding}px<br><input type="range" min="0" max="64" value="${padding}" id="sh-pad" style="width:100%"></label>
-          <label class="lbl" style="display:flex;align-items:center;gap:5px;margin-top:6px;cursor:pointer"><input type="checkbox" id="sh-labels" ${showLabels?'checked':''}>Show labels</label>
-        </div>
-        <div style="flex:1;min-width:280px">
-          <div style="background:#fff;border-radius:8px;padding:10px;display:flex;justify-content:center;overflow:auto;max-height:360px">${sheetSvg}</div>
-          <div style="display:flex;gap:6px;margin-top:10px">
-            <button class="btn btn-accent" id="sh-dl">Download SVG</button>
-            <button class="btn btn-blue" id="sh-copy">Copy SVG</button>
-          </div>
-        </div>
-      </div>
-    </div>`;
-    overlay.querySelector('#sheet-close').onclick=()=>overlay.remove();
-    overlay.querySelector('#sh-cols').oninput=e=>{cols=+e.target.value;renderModal();};
-    overlay.querySelector('#sh-gap').oninput=e=>{gap=+e.target.value;renderModal();};
-    overlay.querySelector('#sh-pad').oninput=e=>{padding=+e.target.value;renderModal();};
-    const lb=overlay.querySelector('#sh-labels');if(lb)lb.onchange=()=>{showLabels=lb.checked;renderModal();};
-    overlay.querySelectorAll('[data-si]').forEach(cb=>{
-      cb.onchange=()=>{const i=+cb.dataset.si;if(cb.checked)selected.add(i);else selected.delete(i);renderModal();};
-    });
-    overlay.querySelector('#sh-dl').onclick=()=>{
-      const b=new Blob([buildSheet()],{type:'image/svg+xml'});
-      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='icon-sheet.svg';a.click();
-    };
-    overlay.querySelector('#sh-copy').onclick=()=>{
-      navigator.clipboard.writeText(buildSheet()).then(()=>{
-        const b=overlay.querySelector('#sh-copy');b.textContent='✓ Copied';setTimeout(()=>{b.textContent='Copy SVG';},1500);
-      });
-    };
-  }
-  renderModal();
-  document.body.appendChild(overlay);
+  bindMiniColor('df',v=>{S.fill=v;render()},S.fill);
+  bindMiniColor('ds',v=>{S.stroke=v;render()},S.stroke);
+  {const e=$('#ds-sw');if(e)e.oninput=()=>{S.sw=+e.value;render()}}
+  {const e=$('#ds-op');if(e)e.oninput=()=>{S.op=+e.value;render()}}
+  $$('[data-sw]').forEach(sw=>{sw.onclick=()=>{S.fill=sw.dataset.sw;render()};sw.oncontextmenu=e=>{e.preventDefault();S.stroke=sw.dataset.sw;render()}});
+
+  {const e=$('#to-pts');if(e)e.onchange=()=>{S.starPts=clamp(+e.value,3,30)}}
+  {const e=$('#to-cr');if(e)e.onchange=()=>{S.cornerR=Math.max(0,+e.value)}}
+  {const e=$('#to-arc');if(e)e.oninput=()=>{S.arcAngle=+e.value;render()}}
+  {const e=$('#to-fs');if(e)e.onchange=()=>{S.fontSize=clamp(+e.value,1,999)}}
+
+  {const e=$('#cw');if(e)e.onchange=()=>{S.cw=clamp(+e.value,8,4096);render()}}
+  {const e=$('#ch-in');if(e)e.onchange=()=>{S.ch=clamp(+e.value,8,4096);render()}}
+  $$('[data-sz]').forEach(b=>b.onclick=()=>{S.cw=S.ch=+b.dataset.sz;render()});
+  {const e=$('#bg-c');if(e)e.oninput=()=>{S.cbg=e.value;render()}}
+  {const e=$('#bg-n');if(e)e.onclick=()=>{S.cbg='none';render()}}
+  {const e=$('#sg');if(e)e.onchange=()=>{S.showGrid=e.checked;render()}}
+  {const e=$('#gs');if(e)e.onchange=()=>{S.gridSnap=Math.max(0,+e.value);render()}}
+
+  $$('[data-eid]').forEach(e=>e.onclick=()=>{S.selId=e.dataset.eid;S.tool='select';render()});
+
+  {const e=$('#iname');if(e)e.onchange=()=>{S.iname=e.value}}
+  {const e=$('#btn-dl');if(e)e.onclick=dlSvg}
+  {const e=$('#btn-cp');if(e)e.onclick=cpSvg}
+  {const e=$('#btn-cd');if(e)e.onclick=()=>{S.showCode=!S.showCode;render()}}
+  {const e=$('#btn-si');if(e)e.onclick=saveIcon}
+  $$('[data-ld]').forEach(b=>b.onclick=()=>loadIcon(+b.dataset.ld));
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{S.icons.splice(+b.dataset.rm,1);render()});
+  {const e=$('#btn-sh');if(e)e.onclick=showSheet}
 }
 
-// ── Canvas interaction ──
-function onMouseDown(e){
-  const pt=getSvgPt(e);
-  const s=state;
-  const t=s.tool;
+function delSel(){if(!S.selId)return;pushH(S.els.filter(e=>e.id!==S.selId));S.selId=null;render()}
+function moveEl(d){if(!S.selId)return;const i=S.els.findIndex(e=>e.id===S.selId),ni=i+d;if(ni<0||ni>=S.els.length)return;const a=[...S.els];[a[i],a[ni]]=[a[ni],a[i]];pushH(a);render()}
+function dupSel(){if(!S.selId)return;const el=S.els.find(e=>e.id===S.selId);if(!el)return;const d=JSON.parse(JSON.stringify(el));d.id=uid();const off=Math.max(2,Math.min(S.cw,S.ch)*.05);if(d.x!==undefined){d.x+=off;d.y+=off}if(d.cx!==undefined){d.cx+=off;d.cy+=off}if(d.x1!==undefined){d.x1+=off;d.y1+=off;d.x2+=off;d.y2+=off}pushH([...S.els,d]);S.selId=d.id;render()}
+function rotSel(deg){const el=selEl();if(!el)return;updateSel({rotation:((el.rotation||0)+deg)%360})}
+function flipSel(ax){const el=selEl();if(!el)return;if(ax==='h')updateSel({flipH:!el.flipH});else updateSel({flipV:!el.flipV})}
 
-  // Polyline / Polygon
+function dlSvg(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildSvg(S.els,S.cw,S.ch,S.cbg)],{type:'image/svg+xml'}));a.download=`${S.iname||'icon'}.svg`;a.click()}
+function cpSvg(){navigator.clipboard.writeText(buildSvg(S.els,S.cw,S.ch,S.cbg)).then(()=>{const b=$('#btn-cp');if(b){b.textContent='✓ Copied';setTimeout(()=>{b.textContent='⎘ Copy'},1200)}})}
+function saveIcon(){S.icons.push({name:S.iname,w:S.cw,h:S.ch,bg:S.cbg,els:JSON.parse(JSON.stringify(S.els))});render()}
+function loadIcon(i){const ic=S.icons[i];S.cw=ic.w;S.ch=ic.h;S.cbg=ic.bg;pushH(JSON.parse(JSON.stringify(ic.els)));S.selId=null;render()}
+
+function showSheet(){
+  const icons=S.icons;if(!icons.length)return;
+  let cols=4,gap=8,pad=16,labels=false;const sel=new Set(icons.map((_,i)=>i));
+  const ov=document.createElement('div');ov.className='modal-overlay';
+  function build(){_ac=0;const filt=icons.filter((_,i)=>sel.has(i));const mw=Math.max(...filt.map(i=>i.w),16),mh=Math.max(...filt.map(i=>i.h),16);const rows=Math.ceil(filt.length/cols),lh=labels?14:0;const tw=pad*2+cols*mw+(cols-1)*gap,th=pad*2+rows*(mh+lh)+(rows-1)*gap;let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="${th}" viewBox="0 0 ${tw} ${th}">`;filt.forEach((ic,idx)=>{const col=idx%cols,row=Math.floor(idx/cols);const ox=pad+col*(mw+gap)+(mw-ic.w)/2,oy=pad+row*(mh+lh+gap)+(mh-ic.h)/2;s+=`<g transform="translate(${ox},${oy})">`;if(ic.bg&&ic.bg!=='none')s+=`<rect width="${ic.w}" height="${ic.h}" fill="${ic.bg}"/>`;for(const el of ic.els)s+=el2svg(el);s+=`</g>`;if(labels){s+=`<text x="${pad+col*(mw+gap)+mw/2}" y="${pad+row*(mh+lh+gap)+mh+11}" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#888">${escH(ic.name)}</text>`}});return s+'</svg>'}
+  function rm(){const svg=build();ov.innerHTML=`<div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Icon Sheet Builder</h3><button id="shx" style="background:none;border:none;color:#888;font-size:18px;cursor:pointer">✕</button></div><div style="display:flex;gap:18px;flex-wrap:wrap"><div style="flex:0 0 190px"><div style="font-size:10px;color:var(--text2);margin-bottom:5px;text-transform:uppercase">Select Icons</div><div style="max-height:160px;overflow:auto;margin-bottom:8px">${icons.map((ic,i)=>`<label style="display:flex;align-items:center;gap:4px;padding:2px 0;color:var(--text);font-size:11px;cursor:pointer"><input type="checkbox" data-si="${i}" ${sel.has(i)?'checked':''}>${escH(ic.name)}</label>`).join('')}</div><label class="lbl">Cols: ${cols}<br><input type="range" min="1" max="12" value="${cols}" id="sh-c"></label><label class="lbl" style="display:block;margin-top:3px">Gap: ${gap}px<br><input type="range" min="0" max="64" value="${gap}" id="sh-g"></label><label class="lbl" style="display:block;margin-top:3px">Pad: ${pad}px<br><input type="range" min="0" max="64" value="${pad}" id="sh-p"></label><label class="lbl" style="display:flex;gap:4px;align-items:center;margin-top:4px;cursor:pointer"><input type="checkbox" id="sh-l" ${labels?'checked':''}>Labels</label></div><div style="flex:1;min-width:260px"><div style="background:#fff;border-radius:6px;padding:8px;display:flex;justify-content:center;overflow:auto;max-height:340px">${svg}</div><div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-a" id="sh-dl">Download SVG</button><button class="btn btn-b" id="sh-cp">Copy SVG</button></div></div></div></div>`;
+    ov.querySelector('#shx').onclick=()=>ov.remove();
+    ov.querySelector('#sh-c').oninput=e=>{cols=+e.target.value;rm()};
+    ov.querySelector('#sh-g').oninput=e=>{gap=+e.target.value;rm()};
+    ov.querySelector('#sh-p').oninput=e=>{pad=+e.target.value;rm()};
+    {const e=ov.querySelector('#sh-l');if(e)e.onchange=()=>{labels=e.checked;rm()}}
+    ov.querySelectorAll('[data-si]').forEach(cb=>{cb.onchange=()=>{const i=+cb.dataset.si;if(cb.checked)sel.add(i);else sel.delete(i);rm()}});
+    ov.querySelector('#sh-dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([build()],{type:'image/svg+xml'}));a.download='icon-sheet.svg';a.click()};
+    ov.querySelector('#sh-cp').onclick=()=>{navigator.clipboard.writeText(build()).then(()=>{const b=ov.querySelector('#sh-cp');b.textContent='✓ Copied';setTimeout(()=>{b.textContent='Copy SVG'},1200)})};
+  }
+  rm();document.body.appendChild(ov);
+}
+
+// ═══════════════════════════════════════════
+// CANVAS MOUSE
+// ═══════════════════════════════════════════
+function onDown(e){
+  e.preventDefault();const pt=svgPt(e),t=S.tool;
+
   if(t==='polyline'||t==='polygon'){
-    if(e.detail===2){
-      if(s.polyPoints.length>=2){
-        const pts=s.polyPoints.map(p=>`${p.x},${p.y}`).join(' ');
-        const el={id:uid(),type:t,points:pts,fill:t==='polygon'?s.fill:'none',stroke:s.stroke,strokeWidth:s.strokeWidth,opacity:s.opacity};
-        // compute bbox
-        const xs=s.polyPoints.map(p=>p.x),ys=s.polyPoints.map(p=>p.y);
-        el._bbox={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};
-        el._cx=el._bbox.x+el._bbox.w/2;el._cy=el._bbox.y+el._bbox.h/2;
-        pushHistory([...s.elements,el]);
-      }
-      s.polyPoints=[];render();return;
-    }
-    s.polyPoints.push(pt);renderCanvas();return;
+    if(e.detail>=2){if(S.polyPts.length>=2){const pts=S.polyPts.map(p=>`${p.x},${p.y}`).join(' ');const el={id:uid(),type:t,points:pts,fill:t==='polygon'?S.fill:'none',stroke:S.stroke,strokeWidth:S.sw,opacity:S.op};const bb=ptsBbox(S.polyPts);el._bb=bb;pushH([...S.els,el])}S.polyPts=[];render();return}
+    S.polyPts.push(pt);renderCanvas();return;
   }
 
-  // Bezier
   if(t==='bezier'){
-    s.bezierPts.push(pt);
-    if(s.bezierPts.length===4){
-      const [p0,p1,p2,p3]=s.bezierPts;
-      const d=`M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;
-      const el={id:uid(),type:'bezier',d,stroke:s.stroke,strokeWidth:s.strokeWidth,opacity:s.opacity,fill:'none'};
-      const xs=[p0.x,p1.x,p2.x,p3.x],ys=[p0.y,p1.y,p2.y,p3.y];
-      el._bbox={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};
-      el._cx=el._bbox.x+el._bbox.w/2;el._cy=el._bbox.y+el._bbox.h/2;
-      pushHistory([...s.elements,el]);
-      s.bezierPts=[];
-    }
+    S.bezPts.push(pt);
+    if(S.bezPts.length>=4){const[p0,p1,p2,p3]=S.bezPts;const d=`M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;const xs=[p0.x,p1.x,p2.x,p3.x],ys=[p0.y,p1.y,p2.y,p3.y];const bb={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};pushH([...S.els,{id:uid(),type:'bezier',d,stroke:S.stroke,strokeWidth:S.sw,opacity:S.op,fill:'none',_bb:bb}]);S.bezPts=[]}
     renderCanvas();return;
   }
 
-  // Text
-  if(t==='text'){
-    const txt=prompt('Enter text:','Text');
-    if(txt){
-      const el={id:uid(),type:'text',x:pt.x,y:pt.y,text:txt,fontSize:s.fontSize,fontFamily:'sans-serif',fill:s.fill,stroke:s.stroke,strokeWidth:s.strokeWidth,opacity:s.opacity};
-      pushHistory([...s.elements,el]);render();
-    }
-    return;
-  }
+  if(t==='text'){const txt=prompt('Enter text:','Text');if(txt){pushH([...S.els,{id:uid(),type:'text',x:pt.x,y:pt.y,text:txt,fontSize:S.fontSize,fontFamily:'sans-serif',fill:S.fill,stroke:S.stroke,strokeWidth:S.sw,opacity:S.op}]);render()}return}
 
-  // Fill
-  if(t==='fill'){
-    for(let i=s.elements.length-1;i>=0;i--){
-      if(hitTest(s.elements[i],pt.x,pt.y)){
-        const u=[...s.elements];u[i]={...u[i],fill:s.fill};pushHistory(u);render();return;
-      }
-    }
-    s.canvasBg=s.fill;render();return;
-  }
+  if(t==='fill'){for(let i=S.els.length-1;i>=0;i--){if(hitTest(S.els[i],pt.x,pt.y)){const u=[...S.els];u[i]={...u[i],fill:S.fill};pushH(u);render();return}}S.cbg=S.fill;render();return}
 
-  // Eyedropper
-  if(t==='eyedropper'){
-    for(let i=s.elements.length-1;i>=0;i--){
-      if(hitTest(s.elements[i],pt.x,pt.y)){
-        const el=s.elements[i];
-        if(el.fill&&el.fill!=='none')s.fill=el.fill;
-        if(el.stroke&&el.stroke!=='none')s.stroke=el.stroke;
-        render();return;
-      }
-    }
-    if(s.canvasBg&&s.canvasBg!=='none')s.fill=s.canvasBg;
-    render();return;
-  }
+  if(t==='eyedropper'){for(let i=S.els.length-1;i>=0;i--){if(hitTest(S.els[i],pt.x,pt.y)){const el=S.els[i];if(el.fill&&el.fill!=='none')S.fill=el.fill;if(el.stroke&&el.stroke!=='none')S.stroke=el.stroke;S.sw=el.strokeWidth||S.sw;render();return}}if(S.cbg&&S.cbg!=='none')S.fill=S.cbg;render();return}
 
-  // Eraser
-  if(t==='eraser'){
-    for(let i=s.elements.length-1;i>=0;i--){
-      if(hitTest(s.elements[i],pt.x,pt.y)){
-        pushHistory(s.elements.filter((_,idx)=>idx!==i));render();return;
-      }
-    }
-    return;
-  }
+  if(t==='eraser'){for(let i=S.els.length-1;i>=0;i--){if(hitTest(S.els[i],pt.x,pt.y)){pushH(S.els.filter((_,idx)=>idx!==i));S.selId=null;render();return}}return}
 
-  // Select
   if(t==='select'){
-    for(let i=s.elements.length-1;i>=0;i--){
-      if(hitTest(s.elements[i],pt.x,pt.y)){
-        s.selectedId=s.elements[i].id;
-        const el=s.elements[i];
-        const ex=el.x??el.cx??el.x1??0,ey=el.y??el.cy??el.y1??0;
-        s.dragOffset={dx:pt.x-ex,dy:pt.y-ey};
+    for(let i=S.els.length-1;i>=0;i--){
+      if(hitTest(S.els[i],pt.x,pt.y)){
+        S.selId=S.els[i].id;const el=S.els[i];
+        const ref=el.x!==undefined?{x:el.x,y:el.y}:el.cx!==undefined?{x:el.cx,y:el.cy}:el.x1!==undefined?{x:el.x1,y:el.y1}:null;
+        // for polygon types, use first vertex as ref
+        if(!ref&&el.points){const pts=parsePts(el.points);S.dragOff={dx:pt.x-pts[0].x,dy:pt.y-pts[0].y,polyRef:{x:pts[0].x,y:pts[0].y}}}
+        else if(ref)S.dragOff={dx:pt.x-ref.x,dy:pt.y-ref.y};
+        // for path types, store click offset from bbox origin
+        if(!ref&&!el.points&&el._bb)S.dragOff={dx:pt.x-el._bb.x,dy:pt.y-el._bb.y,pathRef:{x:el._bb.x,y:el._bb.y}};
         render();return;
       }
     }
-    s.selectedId=null;render();return;
+    S.selId=null;S.dragOff=null;render();return;
   }
 
-  // Pencil
-  if(t==='pencil'){
-    s.drawing=true;s.pencilPoints=[pt];s.startPt=pt;s.currentPt=pt;return;
-  }
-
-  // Shape drawing
-  s.drawing=true;s.startPt=pt;s.currentPt=pt;
+  if(t==='pencil'){S.drawing=true;S.pencilPts=[pt];S.startPt=pt;S.curPt=pt;return}
+  S.drawing=true;S.startPt=pt;S.curPt=pt;
 }
 
-function onMouseMove(e){
-  const s=state;
-  if(!s.drawing&&s.tool!=='select')return;
-  const pt=getSvgPt(e);
-  s.currentPt=pt;
-
-  if(s.tool==='pencil'&&s.drawing){
-    s.pencilPoints.push(pt);
-    renderCanvas();return;
-  }
-
-  if(s.tool==='select'&&s.selectedId&&s.dragOffset){
-    const els=s.elements.map(el=>{
-      if(el.id!==s.selectedId)return el;
-      const nx=pt.x-s.dragOffset.dx,ny=pt.y-s.dragOffset.dy;
+function onMove(e){
+  const pt=svgPt(e);S.curPt=pt;
+  if(S.tool==='pencil'&&S.drawing){S.pencilPts.push(pt);renderCanvas();return}
+  if(S.tool==='select'&&S.selId&&S.dragOff){
+    const nx=pt.x-S.dragOff.dx,ny=pt.y-S.dragOff.dy;
+    S.els=S.els.map(el=>{
+      if(el.id!==S.selId)return el;
       switch(el.type){
         case 'rect':case 'roundrect':return{...el,x:nx,y:ny};
         case 'circle':case 'ellipse':return{...el,cx:nx,cy:ny};
-        case 'line':case 'arrow':{const dx=nx-(el.x1||0),dy=ny-(el.y1||0);return{...el,x1:el.x1+dx,y1:el.y1+dy,x2:el.x2+dx,y2:el.y2+dy};}
+        case 'line':case 'arrow':{const dx=nx-el.x1,dy=ny-el.y1;return{...el,x1:el.x1+dx,y1:el.y1+dy,x2:el.x2+dx,y2:el.y2+dy}}
         case 'text':return{...el,x:nx,y:ny};
-        default:return el;
+        default:
+          if(el.points){
+            const pts=parsePts(el.points);
+            const ref=S.dragOff.polyRef||{x:pts[0].x,y:pts[0].y};
+            const offX=nx-ref.x,offY=ny-ref.y;
+            const np=pts.map(p=>({x:p.x+offX,y:p.y+offY}));
+            S.dragOff.polyRef={x:nx,y:ny};
+            const bb=ptsBbox(np);
+            return{...el,points:np.map(p=>`${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' '),_bb:bb};
+          }
+          return el;
       }
     });
-    s.elements=els;renderCanvas();return;
+    renderCanvas();return;
   }
-
-  if(s.drawing)renderCanvas();
+  if(S.drawing)renderCanvas();
 }
 
-function onMouseUp(){
-  const s=state;
-
-  if(s.tool==='select'&&s.selectedId&&s.dragOffset){
-    pushHistory([...s.elements]);s.dragOffset=null;render();return;
+function onUp(){
+  if(S.tool==='select'&&S.selId&&S.dragOff){pushH([...S.els]);S.dragOff=null;render();return}
+  if(S.tool==='pencil'&&S.drawing){
+    S.drawing=false;
+    if(S.pencilPts.length>=2){const pts=S.pencilPts;const step=Math.max(1,Math.floor(pts.length/80));const simp=[pts[0]];for(let i=step;i<pts.length-1;i+=step)simp.push(pts[i]);simp.push(pts[pts.length-1]);let d=`M ${simp[0].x} ${simp[0].y}`;for(let i=1;i<simp.length;i++)d+=` L ${simp[i].x} ${simp[i].y}`;const xs=simp.map(p=>p.x),ys=simp.map(p=>p.y);const bb={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};pushH([...S.els,{id:uid(),type:'pencil',d,stroke:S.stroke,strokeWidth:S.sw,opacity:S.op,fill:'none',_bb:bb}])}
+    S.pencilPts=[];render();return;
   }
-
-  if(s.tool==='pencil'&&s.drawing){
-    s.drawing=false;
-    if(s.pencilPoints.length>=2){
-      // Simplify points (keep every nth)
-      const pts=s.pencilPoints;
-      const simplified=[pts[0]];
-      const step=Math.max(1,Math.floor(pts.length/100));
-      for(let i=step;i<pts.length-1;i+=step) simplified.push(pts[i]);
-      simplified.push(pts[pts.length-1]);
-      let d=`M ${simplified[0].x} ${simplified[0].y}`;
-      for(let i=1;i<simplified.length;i++) d+=` L ${simplified[i].x} ${simplified[i].y}`;
-      const el={id:uid(),type:'pencil',d,stroke:s.stroke,strokeWidth:s.strokeWidth,opacity:s.opacity,fill:'none'};
-      const xs=simplified.map(p=>p.x),ys=simplified.map(p=>p.y);
-      el._bbox={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};
-      el._cx=el._bbox.x+el._bbox.w/2;el._cy=el._bbox.y+el._bbox.h/2;
-      pushHistory([...s.elements,el]);
-    }
-    s.pencilPoints=[];render();return;
+  if(!S.drawing||!S.startPt||!S.curPt)return;
+  S.drawing=false;
+  const x1=Math.min(S.startPt.x,S.curPt.x),y1=Math.min(S.startPt.y,S.curPt.y),w=Math.abs(S.curPt.x-S.startPt.x),h=Math.abs(S.curPt.y-S.startPt.y);
+  if(w<.5&&h<.5&&S.tool!=='circle'&&S.tool!=='arc')return;
+  const base={fill:S.fill,stroke:S.stroke,strokeWidth:S.sw,opacity:S.op};let el=null;
+  switch(S.tool){
+    case 'rect':el={id:uid(),type:'rect',x:x1,y:y1,w,h,...base};break;
+    case 'roundrect':el={id:uid(),type:'roundrect',x:x1,y:y1,w,h,rx:S.cornerR,ry:S.cornerR,...base};break;
+    case 'circle':{const r=Math.max(.5,Math.sqrt(w*w+h*h)/2);el={id:uid(),type:'circle',cx:S.startPt.x,cy:S.startPt.y,r,...base};break}
+    case 'ellipse':el={id:uid(),type:'ellipse',cx:x1+w/2,cy:y1+h/2,rx:Math.max(.5,w/2),ry:Math.max(.5,h/2),...base};break;
+    case 'line':el={id:uid(),type:'line',x1:S.startPt.x,y1:S.startPt.y,x2:S.curPt.x,y2:S.curPt.y,stroke:S.stroke,strokeWidth:S.sw,opacity:S.op};break;
+    case 'arrow':el={id:uid(),type:'arrow',x1:S.startPt.x,y1:S.startPt.y,x2:S.curPt.x,y2:S.curPt.y,stroke:S.stroke,strokeWidth:S.sw,opacity:S.op};break;
+    case 'triangle':el={id:uid(),type:'polygon',points:`${x1+w/2},${y1} ${x1},${y1+h} ${x1+w},${y1+h}`,...base};break;
+    case 'diamond':el={id:uid(),type:'polygon',points:diamondPts(x1,y1,w,h),...base};break;
+    case 'hexagon':el={id:uid(),type:'polygon',points:polyPts(x1+w/2,y1+h/2,Math.min(w,h)/2,6),...base};break;
+    case 'cross':el={id:uid(),type:'polygon',points:crossPts(x1,y1,w,h),...base};break;
+    case 'star':el={id:uid(),type:'polygon',points:starPts(x1+w/2,y1+h/2,Math.min(w,h)/2,Math.min(w,h)*.2,S.starPts),...base};break;
+    case 'arc':{const r=Math.max(.5,Math.sqrt(w*w+h*h)/2);el={id:uid(),type:'arc',d:arcD(S.startPt.x,S.startPt.y,r,0,S.arcAngle),fill:S.fill,stroke:S.stroke,strokeWidth:S.sw,opacity:S.op,_bb:{x:S.startPt.x-r,y:S.startPt.y-r,w:r*2,h:r*2}};break}
   }
-
-  if(!s.drawing||!s.startPt||!s.currentPt)return;
-  s.drawing=false;
-
-  const x1=Math.min(s.startPt.x,s.currentPt.x),y1=Math.min(s.startPt.y,s.currentPt.y);
-  const w=Math.abs(s.currentPt.x-s.startPt.x),h=Math.abs(s.currentPt.y-s.startPt.y);
-  if(w<1&&h<1&&s.tool!=='circle'&&s.tool!=='arc')return;
-
-  let el=null;
-  const base={fill:s.fill,stroke:s.stroke,strokeWidth:s.strokeWidth,opacity:s.opacity};
-  switch(s.tool){
-    case 'rect':
-      el={id:uid(),type:'rect',x:x1,y:y1,w,h,...base};break;
-    case 'roundrect':
-      el={id:uid(),type:'roundrect',x:x1,y:y1,w,h,rx:s.cornerRadius,ry:s.cornerRadius,...base};break;
-    case 'circle':{
-      const r=Math.sqrt(w*w+h*h)/2;
-      el={id:uid(),type:'circle',cx:s.startPt.x,cy:s.startPt.y,r:Math.max(r,1),...base};break;
-    }
-    case 'ellipse':
-      el={id:uid(),type:'ellipse',cx:x1+w/2,cy:y1+h/2,rx:w/2,ry:h/2,...base};break;
-    case 'line':
-      el={id:uid(),type:'line',x1:s.startPt.x,y1:s.startPt.y,x2:s.currentPt.x,y2:s.currentPt.y,stroke:s.stroke,strokeWidth:s.strokeWidth,opacity:s.opacity};break;
-    case 'arrow':
-      el={id:uid(),type:'arrow',x1:s.startPt.x,y1:s.startPt.y,x2:s.currentPt.x,y2:s.currentPt.y,stroke:s.stroke,strokeWidth:s.strokeWidth,opacity:s.opacity};break;
-    case 'triangle':{
-      const pts=`${x1+w/2},${y1} ${x1},${y1+h} ${x1+w},${y1+h}`;
-      el={id:uid(),type:'polygon',points:pts,...base};break;
-    }
-    case 'diamond':
-      el={id:uid(),type:'polygon',points:makeDiamondPts(x1,y1,w,h),...base};break;
-    case 'hexagon':
-      el={id:uid(),type:'polygon',points:makePolygonPts(x1+w/2,y1+h/2,Math.min(w,h)/2,6),...base};break;
-    case 'cross':
-      el={id:uid(),type:'polygon',points:makeCrossPts(x1,y1,w,h),...base};break;
-    case 'star':
-      el={id:uid(),type:'polygon',points:makeStarPts(x1+w/2,y1+h/2,Math.min(w,h)/2,Math.min(w,h)*.2,s.starPoints),...base};break;
-    case 'arc':{
-      const r=Math.sqrt(w*w+h*h)/2;
-      const d=makeArcD(s.startPt.x,s.startPt.y,r,0,s.arcAngle);
-      el={id:uid(),type:'arc',d,stroke:s.stroke,strokeWidth:s.strokeWidth,opacity:s.opacity,fill:s.fill};
-      el._bbox={x:s.startPt.x-r,y:s.startPt.y-r,w:r*2,h:r*2};
-      el._cx=s.startPt.x;el._cy=s.startPt.y;break;
-    }
-  }
-  if(el){pushHistory([...s.elements,el]);render();}
+  if(el){pushH([...S.els,el]);S.selId=el.id;render()}
 }
 
-// ── Keyboard shortcuts ──
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
-  if(e.ctrlKey&&e.key==='z'){e.preventDefault();undo();return;}
-  if(e.ctrlKey&&e.key==='y'){e.preventDefault();redo();return;}
-  if(e.key==='Delete'||e.key==='Backspace'){if(state.selectedId&&state.tool==='select')deleteSelected();return;}
-  if(e.key==='Escape'){state.polyPoints=[];state.bezierPts=[];state.selectedId=null;render();return;}
-  const km={'v':'select','r':'rect','c':'circle','l':'line','p':'pencil','t':'text','f':'fill','e':'eraser','i':'eyedropper'};
-  if(km[e.key]){state.tool=km[e.key];state.polyPoints=[];state.bezierPts=[];state.pencilPoints=[];render();}
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
+  if(e.ctrlKey&&e.key==='z'){e.preventDefault();undo();return}
+  if(e.ctrlKey&&e.key==='y'){e.preventDefault();redo();return}
+  if((e.key==='Delete'||e.key==='Backspace')&&S.selId){delSel();return}
+  if(e.key==='Escape'){S.polyPts=[];S.bezPts=[];S.selId=null;render();return}
+  if(e.ctrlKey&&e.key==='d'&&S.selId){e.preventDefault();dupSel();return}
+  const km={v:'select',r:'rect',c:'circle',l:'line',p:'pencil',t:'text',f:'fill',e:'eraser',i:'eyedropper'};
+  if(km[e.key]){S.tool=km[e.key];S.polyPts=[];S.bezPts=[];S.pencilPts=[];render()}
 });
 
-// ── Init ──
 window.addEventListener('DOMContentLoaded',()=>{
   svgEl=$('#main-svg');
-  canvasWrap=$('#canvas-wrap');
-  svgEl.addEventListener('mousedown',onMouseDown);
-  svgEl.addEventListener('mousemove',onMouseMove);
-  svgEl.addEventListener('mouseup',onMouseUp);
-  svgEl.addEventListener('mouseleave',()=>{if(state.drawing)onMouseUp();});
-  $('#btn-undo').onclick=undo;
-  $('#btn-redo').onclick=redo;
-  $('#btn-clear').onclick=()=>{pushHistory([]);state.selectedId=null;render();};
+  svgEl.addEventListener('mousedown',onDown);
+  svgEl.addEventListener('mousemove',onMove);
+  svgEl.addEventListener('mouseup',onUp);
+  svgEl.addEventListener('mouseleave',()=>{if(S.drawing)onUp()});
+  svgEl.addEventListener('dblclick',e=>e.preventDefault());
+  $('#btn-undo').onclick=undo;$('#btn-redo').onclick=redo;
+  $('#btn-clear').onclick=()=>{pushH([]);S.selId=null;render()};
   render();
 });
 </script>
